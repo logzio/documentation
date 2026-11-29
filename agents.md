@@ -1044,3 +1044,4 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Known gap update: chat modes now carry a monthly free allowance and a per-mode meter in the picker. One more shipped feature on the chat page blocker, and the first one with billing impact.
 * Pattern: amir-noyman (`Volcano-Snail` as the git author name) pushes UI commits straight to `main` with no PR number. Scan `git log` on `main`, not only merged PR titles, or these are missed.
 * PR #991 had no unresolved comments (ralongit approved at 038d055). Commits go to its existing branch `claude/gracious-thompson-wgh1am`. galangel and amir-noyman are already assigned.
+* Slack: posted a new message in #orion-iq-team with the PR and the preview link inline (live since 2026-11-16), mentioning galangel, amir-noyman, ralongit, Gavriel-M, RoyiSitbon.
