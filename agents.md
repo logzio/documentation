@@ -1034,3 +1034,13 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Known gap update: the chat now has three named modes (Quick, Balanced, Expert) shown on each answer. One more shipped feature on the chat page blocker.
 * PR #991 had no unresolved comments (ralongit approved at 038d055). Commits go to its existing branch `claude/gracious-thompson-wgh1am`. Added RoyiSitbon as assignee.
 * Slack: posted a new message in #orion-iq-team with the PR and the preview link inline (live since 2026-11-16), mentioning RoyiSitbon (`UKFU2N4MD`), ralongit, galangel, Gavriel-M, amir-noyman.
+
+### 2026-11-29
+
+* `Artemis` 34720fd (amir-noyman, pushed to `main` without a PR): the Marketplace details dialog of nine Open 360 templates (every Open 360 template except Incident Triage, per `TEMPLATE_VIDEOS`) has a play button beside the agent's name (**See preview**, tooltip "Preview available"). The video replaces the details, with **Back to details** and **Open in its own window** (shown over the whole dialog, **Close video**). No flag. Added one paragraph to the Review section of `marketplace.md`. Source: `GUIDED_ACTIVATION_MESSAGES`, `Marketplace/constants.ts` `TEMPLATE_VIDEOS`, the changeset.
+* Not documented:
+  * `Artemis` #1088, #1089 (galangel, ORIONIQ-2256, 2257): from 2026-12-01 00:00 UTC chat meters free tokens per account and mode, monthly (Quick, Balanced, Expert), and the mode picker shows what is left ("Billing" once used up) in the standalone app and the Open 360 drawer. The amounts are `config.js` values, and chat has no page (see Known gaps). The **Account Daily Token Limit** row in `settings.md` is unchanged by this.
+  * `Artemis` #1090 (admin console AI Usage routes, system admins only), #1080 and `OIQ-AI-service` #865 (follow-up work's usage on the ledger, internal routes), #1086, #1087 (RCA v1 ledger pricing), c1623c4 (form fields at 14px), b1690ed (toggle alignment), 72cdc00 (muted dash in every empty OrionIQ table cell; no page describes empty cells). `gaia-hermes-ws`, `oiq-resources`: no commits since the 2026-11-28 run.
+* Known gap update: chat modes now carry a monthly free allowance and a per-mode meter in the picker. One more shipped feature on the chat page blocker, and the first one with billing impact.
+* Pattern: amir-noyman (`Volcano-Snail` as the git author name) pushes UI commits straight to `main` with no PR number. Scan `git log` on `main`, not only merged PR titles, or these are missed.
+* PR #991 had no unresolved comments (ralongit approved at 038d055). Commits go to its existing branch `claude/gracious-thompson-wgh1am`. galangel and amir-noyman are already assigned.
