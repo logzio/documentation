@@ -14,7 +14,7 @@ To open the Agents Hub, navigate to **OrionIQ > Agents Hub** in the left navigat
 
 ## Agents tab
 
-The **Agents** tab displays a list of all agents in your account. Each agent row includes the following information:
+The **Agents** tab displays a list of all agents in your account, with the number of agents that match your filters on the tab itself. Each agent row includes the following information:
 
 | Column | Description |
 |---|---|
@@ -22,14 +22,16 @@ The **Agents** tab displays a list of all agents in your account. Each agent row
 | **Type** | The agent type (for example, Custom). |
 | **Triggered By** | How the agent is triggered (Scheduled, API, Deployment, or Alert). |
 | **Created By** | The user who created the agent. Agents provisioned by the platform, such as alert root cause analysis agents, are attributed to Logz.io. |
-| **Activation** | Toggle to enable or disable the agent. A Marketplace agent whose free trial is over is marked **Trial ended**. For an alert's AI Analysis agent, the toggle also turns AI Agent Analysis on or off in the alert itself, so you need permission to edit the alert. A Cloud SIEM rule's agent is switched from the rule and shows **Managed from the alert definition**. |
-| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a tag with the number left. Once they are used, it shows **Billed**. Agent types with no charge show nothing. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
+| **Activation** | Toggle to enable or disable the agent. A Marketplace agent whose free trial is over is marked **Trial ended**. For an alert's AI Analysis agent, the toggle also turns AI Agent Analysis on or off in the alert itself, so you need permission to edit the alert. A Cloud SIEM rule's agent is switched from the rule and shows **Managed from the alert definition**. If the change can't be saved, a message says why and offers **Try again**. |
+| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a tag with the number left (for example, **3 free runs left**). Once they are used, it shows **Billed per run**. An agent type that costs nothing to run shows **Free**. Hover the column header for a summary of each state. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
 | **Created At** | The date and time the agent was created. |
 | **Updated At** | The date and time the agent was last modified. A run on its own doesn't change this. |
 | **Updated By** | The user who last modified the agent. Empty when no edit has been recorded. |
 | **Last Run** | The date and time of the agent's most recent invocation. |
 | **Daily Cap** | Per-agent daily invocation limit, configured in each agent's settings. |
 | **Actions** | The agent's **Triggers** menu and its actions menu. |
+
+**Created At**, **Updated At**, and **Last Run** show relative time, such as **2h ago** or **Yesterday**. Hover a date to see the exact date and time.
 
 To change which columns show, click **Choose columns** at the end of the filter row. You can also drag a header to reorder its column, and use the menu on a header or on a row of the column list to sort by that column or pin it. **Name** and **Type** always show, and **Actions** stays pinned on the right. Your layout is saved in your browser.
 
@@ -72,6 +74,8 @@ Use the filters above the table to narrow the list:
 
 The **Invocations** tab offers an **Output** filter instead of **Activation**, so you can narrow the run history to Success, Failed, or Running.
 
+While any filter is applied, the filter row ends with **Clear all**, which resets every filter on the tab at once.
+
 ### Capping
 
 Admins can click the **Capping** button to manage AI spend and invocation limits across the account. These are the same limits as **OrionIQ > Settings > Capping** — see [Capping](/docs/user-guide/orioniq/settings/#capping).
@@ -88,7 +92,7 @@ They can't create, edit, activate, delete, or manually trigger agents, stop a ru
 
 ## Invocations tab
 
-The **Invocations** tab displays the run history for all agents. Each row represents a single invocation and includes the agent name, type, trigger method, who created it, the execution time, and the outcome. You can choose, reorder, sort, and pin the columns the same way as on the Agents tab. **Triggered Agent** and **Time** always show.
+The **Invocations** tab displays the run history for all agents. Each row represents a single invocation and includes the agent name, type, trigger method, who created it, the execution time, and the outcome. The **Time** column shows relative time, with the exact date and time on hover. You can choose, reorder, sort, and pin the columns the same way as on the Agents tab. **Triggered Agent** and **Time** always show.
 
 An invocation ends in one of the following outcomes:
 

@@ -1045,3 +1045,15 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Pattern: amir-noyman (`Volcano-Snail` as the git author name) pushes UI commits straight to `main` with no PR number. Scan `git log` on `main`, not only merged PR titles, or these are missed.
 * PR #991 had no unresolved comments (ralongit approved at 038d055). Commits go to its existing branch `claude/gracious-thompson-wgh1am`. galangel and amir-noyman are already assigned.
 * Slack: posted a new message in #orion-iq-team with the PR and the preview link inline (live since 2026-11-16), mentioning galangel, amir-noyman, ralongit, Gavriel-M, RoyiSitbon.
+
+### 2026-11-30
+
+* `Artemis` (amir-noyman, `Volcano-Snail`), all in `agents-hub.md`:
+  * #1073: the **Free/Billed** cell says each state in words. Free runs show as **N free runs left** (a custom grant stays a bare count), used-up runs show **Billed per run** (was **Billed**), and a type that costs nothing shows a **Free** tag (was empty). The header tooltip explains all three. Source: `FREE_OR_BILLED_LABEL`, `FreeOrBilledCell.tsx`, `FreeRunsTag.tsx`.
+  * ffe14c6: Created At, Updated At, Last Run and the Invocations Time column show relative time ("2h ago", "Yesterday"), with the exact date and time in a tooltip. One sentence under each table.
+  * #1074: **Clear all** ends the filter row of both tabs while any filter is applied. Source: `CLEAR_ALL_FILTERS_LABEL`.
+  * #1067: the Agents tab label carries the filtered total. Only the Agents tab, despite the commit title naming Invocations too (`AgentsSectionHeader.tsx`).
+  * 51cf419: a failed Activation toggle shows a toast saying why, with **Try again**. Source: `ACTIVATION_FAILED_COPY`.
+* Not documented: `Artemis` #1114, #1111, #1107 (chat mode free tokens and staff overrides; chat has no page, admin routes), #1104, #1098, #1093, #1091 and `gaia-hermes-ws` #17576, #17579 (admin console AI Usage, staff only), #1105 and `oiq-resources` #367 (`artifactTemplate` field for the report agent's page layout, report internals), #1109, #1095, #1108, `OIQ-AI-service` #875, #857 (render-page internals), #1092 (AgentCore fallback), #1097 and `gaia-hermes-ws` #17577 (product tours in Open 360, see Known gaps), table and design system layout commits (#1100, #1083, #1056, #1055, #1054, #1053, #1052, 2c939c9, 4527a55, 381c0c0, #1099, #1101), CI, tests and version PRs. `OIQ-AI-service` #862 (CI). `gaia-hermes-ws` #17559 (smoke login), APPZ-3802 (out of scope).
+* Pattern: a commit title can claim more than the diff ships (#1067 "Agents and Invocations tabs show their totals", only Agents does). Check the changeset and the component before writing the doc.
+* PR #991 had no unresolved comments (ralongit approved at 038d055). Commits go to its existing branch `claude/gracious-thompson-wgh1am`. amir-noyman is already assigned.
