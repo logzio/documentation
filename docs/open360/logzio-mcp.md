@@ -35,7 +35,7 @@ Below is a generic example configuration:
 
 Replace `<<YOUR-LOGZIO-API-TOKEN>>` with your actual token.
 
-A client that supports OAuth needs only the server URL, such as `https://api.logz.io/mcp`: it opens a Logz.io sign-in page the first time it connects. See [OAuth 2.0 support](#oauth-20-support-for-logzio-mcp-server).
+A client that supports OAuth needs only the server URL, such as `https://api.logz.io/mcp`: the first time it connects, it asks you for your Logz.io API token. See [OAuth 2.0 support](#oauth-20-support-for-logzio-mcp-server).
 
 The domain prefix (`api`) is region-specific. Those are the regions available:
 
