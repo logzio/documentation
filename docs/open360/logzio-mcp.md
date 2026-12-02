@@ -35,6 +35,8 @@ Below is a generic example configuration:
 
 Replace `<<YOUR-LOGZIO-API-TOKEN>>` with your actual token.
 
+A client that supports OAuth needs only the server URL, such as `https://api.logz.io/mcp`: it opens a Logz.io sign-in page the first time it connects. See [OAuth 2.0 support](#oauth-20-support-for-logzio-mcp-server).
+
 The domain prefix (`api`) is region-specific. Those are the regions available:
 
 * `https://api.logz.io/mcp` (US) us-east-1
@@ -64,6 +66,14 @@ The API token belongs to one Logz.io account, but the MCP server can query other
 ## Available tools
 
 The MCP server exposes tools grouped by domain. Each tool follows the MCP request/response schema.
+
+Each tool also has a display title, such as **Search Logs**, that clients show in their UI, and hints that tell the client what the tool does to your data:
+
+* **Read-only:** every tool that only reads, so your AI assistant can run it without asking.
+* **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard` and `create_dashboard_folder`. Of these, `update_alert` and `update_dashboard` replace the whole alert or dashboard, and `disable_alert` stops an alert's notifications, so they are marked destructive.
+* **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage.
+
+Most clients ask you to confirm before they run a tool that changes data or is billed.
 
 ### Account management
 
@@ -112,8 +122,8 @@ Tools for creating and managing dashboards and dashboard folders:
 | `get_all_dashboards` | List all dashboards with UIDs. | None | [Link](https://api-docs.logz.io/docs/logz/get-all-dashboards) |
 | `get_dashboard_by_id` | Retrieve a dashboard by UID. | `folder_id` (string, required), `uid` (string, required) | [Link](https://api-docs.logz.io/docs/logz/get-dashboard-by-id) |
 | `get_dashboard_creators` | List the account users who created dashboards, with their IDs and full names. Use an ID as the `created_by` of `search_dashboards`. | None |  |
-| `create_dashboard` | Create a dashboard from configuration. `get_dashboard_schema_example` returns a configuration you can start from. For metrics panels, see [Metrics data sources](#metrics-data-sources). | `folder_id` (string, required), `dashboard_config` (object, required) | [Link](https://api-docs.logz.io/docs/logz/create-a-new-dashboard) |
-| `update_dashboard` | Update a dashboard. For metrics panels, see [Metrics data sources](#metrics-data-sources). | `folder_id` (string, required), `uid` (string, required), `dashboard_config` (object, required) | [Link](https://api-docs.logz.io/docs/logz/update-an-existing-dashboard) |
+| `create_dashboard` | Create a dashboard from configuration: a Perses dashboard document. `get_dashboard_schema_example` returns a configuration you can start from. For metrics panels, see [Metrics data sources](#metrics-data-sources). | `folder_id` (string, required), `dashboard_config` (object, required) | [Perses dashboard spec](https://perses.dev/docs/perses/latest/api/dashboard/) |
+| `update_dashboard` | Replace a dashboard with a new configuration. Parts left out are lost, so start from the dashboard that `get_dashboard_by_id` returns. For metrics panels, see [Metrics data sources](#metrics-data-sources). | `folder_id` (string, required), `uid` (string, required), `dashboard_config` (object, required) | [Perses dashboard spec](https://perses.dev/docs/perses/latest/api/dashboard/) |
 | `move_dashboard` | Move a dashboard to a different folder. | `uid` (string, required), `folder_id` (string, required), `target_folder_id` (string, required) | [Link](https://api-docs.logz.io/docs/logz/move-a-dashboard-to-a-different-folder) |
 | `get_all_dashboard_folders` | List all dashboard folders. | `with_dashboards` (string, optional) | [Link](https://api-docs.logz.io/docs/logz/get-all-dashboards-folders) |
 | `get_dashboard_folder_by_name` | Retrieve a dashboard folder by its display name. The folder ID it returns is the `folder_id` other tools take. | `name` (string, required) |  |
@@ -169,8 +179,8 @@ Tools for [alerts](/docs/open360/alerts/intro-alerts/) and insights. The alert t
 | `get_all_alerts` | Search log and metric alerts. Returns one page of alerts (25 by default) and the `total` number of matches. | `search_term` (string, optional), `source` (`logs` or `metrics`, optional), `severities` (array, optional), `tags` (array, optional), `enabled` (boolean, optional), `sort_by` (`title`, `severity`, `tags`, `updatedAt`, `createdBy`, `updatedBy` or `enabled`, optional), `sort_direction` (`ASC` or `DESC`, optional), `page_number` (int, optional), `page_size` (int, optional) |  |
 | `get_triggered_alerts` | Search alert events: which alerts triggered, resolved, are pending or have no data. Covers the last 60 minutes by default, newest first. | `from` (int, optional, UNIX seconds), `to` (int, optional, UNIX seconds, needs `from`), `states` (`TRIGGERED`, `RESOLVED`, `PENDING` or `NO_DATA`, array, optional), `search_term` (string, optional), `source` (`logs` or `metrics`, optional), `alert_ids` (array, optional), `severities` (array, optional), `tags` (array, optional), `is_muted` (boolean, optional), `sort_by` (`lastTriggeredAt`, `name`, `groups`, `severity`, `state`, `tags`, `reason` or `isMuted`, optional), `sort_direction` (`ASC` or `DESC`, optional), `page_number` (int, optional), `page_size` (int, optional) |  |
 | `get_alert_by_id` | Retrieve an alert by type and ID. | `type` (`logs` or `metrics`, required), `id` (int or string, required) |  |
-| `create_alert` | Create a log or metric alert. Its `alertConfiguration.type`, `LOG_ALERT` or `METRIC_ALERT`, selects the type. `get_alert_schema_example` returns an alert you can start from. | `alert` (object, required) |  |
-| `update_alert` | Replace an alert. Fields left out return to their defaults, so start from the alert that `get_alert_by_id` returns and change only what you need. | `id` (int or string, required), `alert` (object, required) |  |
+| `create_alert` | Create a log or metric alert. Its `alertConfiguration.type`, `LOG_ALERT` or `METRIC_ALERT`, selects the type. `get_alert_schema_example` returns an alert you can start from. | `alert` (object, required) | [Link](https://api-docs.logz.io/docs/logz/create-unified-alert) |
+| `update_alert` | Replace an alert. Fields left out return to their defaults, so start from the alert that `get_alert_by_id` returns and change only what you need. | `id` (int or string, required), `alert` (object, required) | [Link](https://api-docs.logz.io/docs/logz/update-unified-alert) |
 | `enable_alert` | Enable an alert. | `type` (`logs` or `metrics`, required), `id` (int or string, required) |  |
 | `disable_alert` | Disable an alert. It stops triggering and sending notifications until you enable it again. | `type` (`logs` or `metrics`, required), `id` (int or string, required) |  |
 | `get_alert_schema_example` | Retrieve an example alert for `create_alert`, one log alert and one metric alert, with notes on the allowed values. Replace their placeholder account ID with your own. | None |  |
@@ -220,6 +230,9 @@ Existing integrations that pass `X-API-Token` directly continue to work unchange
 AWS Bedrock Agent 
 or Similar Client         MCP Server                    User
        |                                  |                           |
+       |── POST /mcp (no token) ─────────>|                           |
+       |<─ 401 + resource_metadata URL ──|                           |
+       |                                  |                           |
        |── GET /.well-known/...  ────────>|                           |
        |<─ OAuth metadata ───────────────|                           |
        |                                  |                           |
@@ -236,13 +249,14 @@ or Similar Client         MCP Server                    User
        |── POST /mcp  Authorization: Bearer <token>  ──────────────>|
 ```
 
-1. The agent discovers OAuth metadata at `/.well-known/oauth-authorization-server`.
-2. The agent registers as a client via `POST /register`.
-3. The user is redirected to `/authorize` where they enter their Logz.io API token.
-4. The server issues an authorization code and redirects back to the agent.
-5. The agent exchanges the code for a JWT access token via `POST /token`.
-6. The agent attaches `Authorization: Bearer <token>` to every MCP request.
-7. The server decrypts the token and injects the Logz.io API token transparently.
+1. The agent calls `/mcp` without a token. The server answers `401` with a `WWW-Authenticate` header that points to the protected resource metadata at `/.well-known/oauth-protected-resource/mcp`.
+2. The protected resource metadata names the MCP server URL (for example `https://api.logz.io/mcp`) and its authorization server. The agent reads the authorization server's metadata at `/.well-known/oauth-authorization-server`.
+3. The agent registers as a client via `POST /register`.
+4. The user is redirected to `/authorize` where they enter their Logz.io API token.
+5. The server issues an authorization code and redirects back to the agent.
+6. The agent exchanges the code for a JWT access token via `POST /token`.
+7. The agent attaches `Authorization: Bearer <token>` to every MCP request.
+8. The server decrypts the token and injects the Logz.io API token transparently.
 
 The Logz.io API token is **never sent to the agent** — it is encrypted inside the JWT and only the MCP server can read it.
 
