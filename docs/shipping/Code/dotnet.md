@@ -1170,7 +1170,7 @@ If you need an example application to test this integration, please refer to our
    dotnet add package OpenTelemetry.Exporter.OpenTelemetryProtocol
    ```
 
-2. Setup the OpenTelemetry code in `Program.cs`, by adding the following lines:
+2. Set up the OpenTelemetry code in `Program.cs`, by adding the following lines:
 
    ```csharp
    using OpenTelemetry;

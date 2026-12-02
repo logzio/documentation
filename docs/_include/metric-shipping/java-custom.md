@@ -201,7 +201,7 @@ This integration allows you to use the following metrics:
 | Name | Behavior | 
 | ---- | ---------- | 
 | Counter           | Metric value can only go up or be reset to 0, calculated per `counter.increment(value); ` call. |
-| Gauge             | Metric value can arbitrarily increment or decrement, values can set automaticaly by tracking `Collection` size or set manually by `gauge.set(value)`  | 
+| Gauge             | Metric value can arbitrarily increment or decrement, values can be set automatically by tracking `Collection` size or set manually by `gauge.set(value)`  | 
 | DistributionSummary | Metric values captured by the `summary.record(value)` function, the output is a distribution of `count`,`sum` and `max` for the recorded values during the push interval. |
 | Timer       | Mesures timing, metric values can be recorded by `timer.record()` call. |
   

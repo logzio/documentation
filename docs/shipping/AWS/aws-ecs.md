@@ -108,9 +108,9 @@ wget https://raw.githubusercontent.com/logzio/logzio-aws-ecs/master/task-definit
 
 #### Configure the task
 
-In your prefered text editor, open the JSON you downloaded in the previous step and replace the following:
+In your preferred text editor, open the JSON you downloaded in the previous step and replace the following:
 
-| Paramater | Details |
+| Parameter | Details |
 |---|---|
 | `<<LOG-SHIPPING-TOKEN>>` | **Required**. Your Logz.io account token. Replace with the [token](https://app.logz.io/#/dashboard/settings/general) of the account you want to ship to. |
 | `<<LISTENER-HOST>>` | **Required**. Your Logz.io listener URL. Replace with your region's listener URL.|

@@ -15,7 +15,7 @@ drop_filter: []
 ---
 
 
-Google Compute Engine Autoscaler allows to automatically add or remove VM instances from a managed instance group based on increases or decreases in load. 
+Google Compute Engine Autoscaler allows you to automatically add or remove VM instances from a managed instance group based on increases or decreases in load. 
 
 ## Logs
 

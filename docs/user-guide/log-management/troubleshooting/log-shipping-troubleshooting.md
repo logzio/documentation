@@ -126,7 +126,7 @@ Move on to the next troubleshooting step.
 ### If the tokens don't match
 
 If the tokens don't match, your logs won't be sent to your account.
-Copy your acount token to your shipper configuration,
+Copy your account token to your shipper configuration,
 and restart your shipper if you need to.
 
 If your logs still don't appear in OpenSearch Dashboards after a few minutes,
