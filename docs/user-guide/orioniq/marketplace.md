@@ -84,7 +84,7 @@ Click **View details** on a template card to open a three-step dialog: **Review*
 
 Review shows what the agent does before you commit: when it runs, what it produces, what data it needs, and its price per run. If the price can't be loaded, Review says so, and you can activate once it loads.
 
-Most templates, in both the Open 360 and Cloud SIEM sections, also have a short product video. Click **Preview** beside the agent's name to watch it in place of the details, then click **Back to details** to return, or **Open in its own window** to show it over the whole dialog.
+Most templates, in both the Open 360 and Cloud SIEM sections, also have a short product video. Its thumbnail sits at the top of the price column: click it (**Play preview**) to watch the video in place of the details, then click **Back to details** to return, or **Open in its own window** to show it over the whole dialog. In a narrow window, where the price column is hidden, click **Preview** beside the agent's name instead.
 
 Click **Set up agent** to continue.
 

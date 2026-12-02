@@ -67,7 +67,7 @@ Use the filters above the table to narrow the list. **Agent Type**, **Triggered 
 
 | Filter | Description |
 |---|---|
-| **Account** | Show agents from specific accounts. |
+| **Account** | Show agents from specific accounts. The tab opens on every account you can search. The menu lists your logged-in account first, under **Select all**. To pick one account out of many, untick every account, then tick the one you want. |
 | **Agent Type** | Show agents of the selected types. |
 | **Triggered By** | Show agents using the selected triggers. |
 | **Agent Name** | Show the selected agents. |
@@ -76,11 +76,11 @@ Use the filters above the table to narrow the list. **Agent Type**, **Triggered 
 
 The **Invocations** tab offers an **Output** filter instead of **Activation**, so you can narrow the run history to Success, Failed, or Running, and a **Time range** filter that shows runs from the **Last hour**, **Last 24 hours**, **Last 7 days**, **Last 30 days**, or **All time**.
 
-While any filter is applied, the filter row ends with **Clear all**, which resets every filter on the tab at once.
+While any filter is applied, the filter row ends with **Clear filters**, which resets every filter on the tab at once and widens **Account** back to every account.
 
 ### Capping
 
-Admins can click the **Capping** button to manage AI spend and invocation limits across the account. These are the same limits as **OrionIQ > Settings > Capping** — see [Capping](/docs/user-guide/orioniq/settings/#capping).
+Capping lives in **OrionIQ > Settings > Capping**, where admins manage AI spend and invocation limits across the account. The Agents tab header shows admins a **Capping moved to Settings** note, and its **Capping** link opens those settings. See [Capping](/docs/user-guide/orioniq/settings/#capping).
 
 ### Permissions
 
