@@ -67,7 +67,7 @@ Auth0 is an easy to implement, adaptable authentication and authorization platfo
 
 ### Install and configure the "Auth0 Logs to Logstash" extension
 
-Login to your Auth0 account, navigate to **Auth0 Dashboard > Extensions**, and select **Auth0 Logs to Logstash** to display the **Install Extension** screen:
+Log in to your Auth0 account, navigate to **Auth0 Dashboard > Extensions**, and select **Auth0 Logs to Logstash** to display the **Install Extension** screen:
 ![Dashboard](https://dytvr9ot2sszz.cloudfront.net/logz-docs/auth0/Dashboard_Logstash.png)
 
 ### Configure the required parameters

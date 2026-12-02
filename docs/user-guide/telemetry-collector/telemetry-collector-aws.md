@@ -69,7 +69,7 @@ You can configure the data sources the Telemetry Collector will collect. To do s
 ### Install the Telemetry Collector
 
 
-Login to your AWS account, launch the AWS stack to run stack configuration and click the **Run AWS stack** button to activate your collector. 
+Log in to your AWS account, launch the AWS stack to run stack configuration and click the **Run AWS stack** button to activate your collector. 
 
 :::note
 Some platforms require additional details, such as admin privileges or passwords, to complete the installation. These details are not sent to or stored by Logz.io.

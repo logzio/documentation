@@ -107,7 +107,7 @@ And lastly, navigate to **Resource groups** and copy the group’s name associat
 
 Once your Azure app is ready, navigate to Logz.io to continue the setup process.
 
-### Setup Azure Native Integration integration
+### Set up Azure Native Integration
 
 Open **[Logz.io > Integration hub](https://app.logz.io/#/dashboard/integrations/collectors)** and Choose Azure.
 

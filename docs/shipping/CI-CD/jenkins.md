@@ -143,7 +143,7 @@ To send your Prometheus-format Jenkins metrics to Logz.io, you need to add the *
 
 First you need to add the metrics plug-in to your Jenkins configuration. To do this:
 
-1. Login to the Jenkins Web UI and navigate to **Manage Jenkins > Manage Plugins > Available**.
+1. Log in to the Jenkins Web UI and navigate to **Manage Jenkins > Manage Plugins > Available**.
 2. Select **Prometheus metrics** and click **Install without restart**.
 
 

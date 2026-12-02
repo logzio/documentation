@@ -27,7 +27,7 @@ The integration creates the following resources:
 ### In the landing account
 
 * Kinesis stream, which receives logs from multiple AWS accounts.
-* Destination, which encapsulates the stream and allows to send the logs to it.
+* Destination, which encapsulates the stream and allows you to send the logs to it.
 * Lambda function, which uses the Kinesis stream as a trigger, and sends the logs to Logz.io
 * Additional Destinations (if required) for each region you need to ship logs from.
   

@@ -56,11 +56,15 @@ Example:
 {"message": "Hello again", "counter": 2}
 ```
 
+To compress the body, use gzip and add the `Content-Encoding: gzip` header.
+
 ### Limitations
 
-* Max body size: 10 MB (10,485,760 bytes).
-* Max log line size: 500,000 bytes.
-* Type field in the log overrides the `type` in the request header.
+* Max request body size: 30 MB. For a compressed body, this is the compressed size.
+* Max body size after decompression: 128 MB.
+* Max log lines per request: 250,000.
+* Max size of each log: 500,000 bytes (about 500 KB). Larger logs are dropped.
+* The `type` in the request URL overrides the `type` field in your logs.
 
 For example:
 
@@ -75,34 +79,23 @@ echo $'{"message":"hello there", "counter": 1}\n{"message":"hello again", "count
 
 #### 200 OK
 
-All logs received and validated. Allow some time for data ingestion, then open [Logz.io Log Management account](https://app.logz.io/#/dashboard/osd).
-
-The response body is empty.
+The request was accepted. Logs that exceed the other limits above are dropped, even with a 200 response. Allow some time for data ingestion, then open [Logz.io Log Management account](https://app.logz.io/#/dashboard/explore).
 
 #### 400 BAD REQUEST
 
-Invalid input. Response example:
-
-
-```
-{
-  "malformedLines": 2, #The number of log lines that aren't valid JSON
-  "successfulLines": 10, #The number of valid JSON log lines received
-  "oversizedLines": 3, #The number of log lines that exceeded the line length limit
-  "emptyLogLines": 4 #The number of empty log lines
-}
-```
+The token isn't for a logs account, for example it's a metrics token. Use your log shipping token.
 
 #### 401 UNAUTHORIZED
 
-Missing or invalid token query string parameter. Ensure you're using the correct account token.
-
-Response: "Logging token is missing" or "Logging token is not valid".
-
+The token is missing or invalid. Check that you're using the correct log shipping token.
 
 #### 413 REQUEST ENTITY TOO LARGE
 
-Request body size exceeds 10 MB.
+The request body is larger than 30 MB. Send smaller batches.
+
+#### 503 SERVICE UNAVAILABLE
+
+The server is busy. Retry the request after a short wait.
 
 </TabItem>
 <TabItem value="http-otlp" label="Protobuf via OpenTelemetry" default>
