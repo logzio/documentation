@@ -68,7 +68,7 @@ Create a configuration file for the Otel Collector. This file should contain the
 * **Receivers**: Define the Prometheus receiver with your specific job name and scrape interval.
 * **Exporters**: Set up the Prometheus Remote Write exporter with the endpoint and necessary headers.
 * **Processors**: Configure resource detection with system detectors.
-* **Service**: Define the telemetry logs level and setup pipelines that tie receivers, exporters, and processors together.
+* **Service**: Define the telemetry logs level and set up pipelines that tie receivers, exporters, and processors together.
 
 Example configuration:
 
@@ -248,7 +248,7 @@ Create a configuration file for the Otel Collector. This file should contain the
 * **Receivers**: Define the Prometheus receiver with your specific job name and scrape interval.
 * **Exporters**: Set up the Prometheus Remote Write exporter with the endpoint and necessary headers.
 * **Processors**: Configure resource detection with system detectors.
-* **Service**: Define the telemetry logs level and setup pipelines that tie receivers, exporters, and processors together.
+* **Service**: Define the telemetry logs level and set up pipelines that tie receivers, exporters, and processors together.
 
 Example configuration:
 
@@ -370,7 +370,7 @@ Create a configuration file for the Otel Collector. This file should contain the
 * **Receivers**: Define the Prometheus receiver with your specific job name and scrape interval.
 * **Exporters**: Set up the Prometheus Remote Write exporter with the endpoint and necessary headers.
 * **Processors**: Configure resource detection with system detectors.
-* **Service**: Define the telemetry logs level and setup pipelines that tie receivers, exporters, and processors together.
+* **Service**: Define the telemetry logs level and set up pipelines that tie receivers, exporters, and processors together.
 
 Example configuration:
 

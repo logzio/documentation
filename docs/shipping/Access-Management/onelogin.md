@@ -24,7 +24,7 @@ OneLogin is a cloud-based identity and access management (IAM) provider. This in
 
  
 
-### Login to your OneLogin account
+### Log in to your OneLogin account
 
 Log in to your OneLogin account as admin.
 

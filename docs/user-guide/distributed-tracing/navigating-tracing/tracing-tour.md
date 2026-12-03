@@ -72,7 +72,7 @@ In the trace list, each row represents a single trace and includes the service a
 
 The colors represent the different services involved in the trace. Each trace shows the number of spans it includes and how many of them were tagged as errors. The trace page shows you the spans that include the errors.
 
-Sort trace results by the time they occured, by duration, or by the number of spans. 
+Sort trace results by the time they occurred, by duration, or by the number of spans. 
 ![sort trace list](https://dytvr9ot2sszz.cloudfront.net/logz-docs/distributed-tracing/dist_trace-sort_traces.png)
 
 ### View a trace on the Trace page.

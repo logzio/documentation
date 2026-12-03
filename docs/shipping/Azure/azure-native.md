@@ -55,7 +55,7 @@ You can create a Logz.io account in Azure using Terraform.
 
 ##### Connect to your Azure account
 
-Login to Azure first:
+Log in to Azure first:
 
 ```shell
 az login
@@ -70,7 +70,7 @@ az account set --subscription="<<SUBSCRIPTION_ID>>"
 
 * Replace `<<SUBSCRIPTION_ID>>` with the Subscription ID where you want to create your Logz.io resources.
 
-##### Configure Terraform to login to your Azure subscription
+##### Configure Terraform to log in to your Azure subscription
 
 Create a Terraform script with the following configuration:
 

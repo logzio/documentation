@@ -31,9 +31,9 @@ Your Lambda function needs to run within the AWS Lambda limits, such as memory a
 
  
 
-### Login to your account
+### Log in to your account
 
-To begin, you need to login to your AWS account.
+To begin, you need to log in to your AWS account.
 
 ### Create a new stack
 

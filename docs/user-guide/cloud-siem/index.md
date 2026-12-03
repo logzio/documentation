@@ -16,7 +16,7 @@ You [Cloud SIEM](https://app.logz.io/#/dashboard/security/summary) account has t
 **A.** **Summary**: The summary dashboard shows the last 24 hours of security events affecting your systems. [Learn more about investigating events](/docs/user-guide/cloud-siem/investigate-events/security-events/).
 
 **B.** [**Event Management**](https://app.logz.io/#/dashboard/security/event-management)
-: Cloud SIEM has an integrated platform for security events management where you can view security events that have occured, edit them, and assign a security rule to a team member. [Learn more](/docs/user-guide/cloud-siem/quick-guide/manage-security-events). 
+: Cloud SIEM has an integrated platform for security events management where you can view security events that have occurred, edit them, and assign a security rule to a team member. [Learn more](/docs/user-guide/cloud-siem/quick-guide/manage-security-events). 
 
 **C.** [**Rules**](https://app.logz.io/#/dashboard/security/rules/rule-definitions)
 : Manage your SIEM's preconfigured rules, or add your own.
