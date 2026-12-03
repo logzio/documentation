@@ -92,11 +92,11 @@ Account-wide limits are set separately — see [Settings → Capping](/docs/user
 
 ### Data Sources
 
-Pick the observability platform and accounts this agent can query. Toggle the scope chips to choose Logs, Metrics, or both — each scope has its own accounts list.
+Pick the observability platforms and accounts this agent can query. Toggle the scope chips to choose Logs, Metrics, or both. Each scope has its own accounts list. Select **Add data source** to add another platform, so one agent can read, for example, Logz.io logs and metrics from another connected platform. The same applies when you test an agent manually.
 
 With **Logs + Metrics (Multi agent)**, a coordinating agent plans the investigation and assigns each part to specialized logs, metrics, and integration sub-agents, then combines their findings. It decides each next step from what the previous step returned rather than following a fixed sequence.
 
-Data Sources is available for every trigger type. Which scopes you have to fill in follows the **Data sources** you chose above: a scheduled agent that reads logs needs a logs data source, and it won't save until every declared scope has one. A scheduled Multi agent needs only one source: logs, metrics, or an integration. For API and Alert agents, picking a data source is optional. In Cloud SIEM, the Logz.io card offers Logs only. The same holds in Open 360 when the account has no Logz.io metrics account, unless the agent can read more than one platform and the account has a metrics connection on another one. A scope chip with nothing to pick is disabled, and its tooltip says why, for example "This account has no Logz.io metrics accounts."
+Data Sources is available for every trigger type. Which scopes you have to fill in follows the **Data sources** you chose above: a scheduled agent that reads logs needs a logs data source, and it won't save until every declared scope has one. A scheduled Multi agent needs only one source: logs, metrics, or an integration. For API and Alert agents, picking a data source is optional. In Cloud SIEM, the Logz.io card offers Logs only. The same holds in Open 360 when the account has no Logz.io metrics account, unless the account has a metrics connection on another platform. A scope chip with nothing to pick is disabled, and its tooltip says why, for example "This account has no Logz.io metrics accounts."
 
 When you create an alert-linked AI analysis agent, it starts with the accounts named in the alert, and you can edit them here. If the alert queries all accounts, the agent follows the alert instead and picks up new sub-accounts. Later changes to the alert don't overwrite the accounts you saved. If you remove every account, the agent falls back to the alert's accounts.
 
