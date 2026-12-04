@@ -49,7 +49,7 @@ To connect with your Logz.io user instead of a token, leave out the `--header` l
 }
 ```
 
-The client then opens the Logz.io authorize page in your browser. Click **Sign in with Logz.io**, sign in as you do in the Logz.io app, pick the account to work with, and approve the client. A client with built-in OAuth support, such as Claude, needs only the URL. See [Sign in with Logz.io](#sign-in-with-logzio) for how it works.
+The client then opens the Logz.io authorize page in your browser. Sign in as you do in the Logz.io app, with Google, SSO, or your email and password, pick the account to work with, and approve the client. A client with built-in OAuth support, such as Claude, needs only the URL. See [Sign in with Logz.io](#sign-in-with-logzio) for how it works.
 
 The domain prefix (`api`) is region-specific. Those are the regions available:
 
@@ -207,7 +207,7 @@ Each agent run (`invoke_ai_agent`) and follow-up (`send_ai_agent_followup`) coun
 
 ## OAuth 2.0 Support for Logz.io MCP Server
 
-The MCP server supports the OAuth 2.0 Authorization Code flow with PKCE, so clients such as Claude or **AWS Bedrock Agent** connect without a static API token in their configuration. On the authorize page you either sign in with your Logz.io user or enter an API token.
+The MCP server supports the OAuth 2.0 Authorization Code flow with PKCE, so clients such as Claude or **AWS Bedrock Agent** connect without a static API token in their configuration. On the authorize page you either sign in with your Logz.io user (Google, SSO, or email and password) or enter an API token.
 
 Existing integrations that pass `X-API-TOKEN` directly continue to work unchanged.
 
@@ -243,7 +243,7 @@ or Similar Client         MCP Server                    User
 
 1. The agent discovers OAuth metadata at `/.well-known/oauth-authorization-server`.
 2. The agent registers as a client via `POST /register`.
-3. The user is redirected to `/authorize`, where they click **Sign in with Logz.io** or enter a Logz.io API token.
+3. The user is redirected to `/authorize`, where they sign in with Google, SSO, or their email and password, or enter a Logz.io API token.
 4. After a sign-in, an approval page shows which client asked for access and where the result goes. A user with several accounts picks the one to work with. Only **Approve** grants access.
 5. The server issues an authorization code and redirects back to the agent.
 6. The agent exchanges the code for an access token and a refresh token via `POST /token`.
@@ -254,13 +254,13 @@ The API token or the Logz.io session is **never sent to the agent** — it is en
 
 ### Sign in with Logz.io
 
-A sign-in uses the same login as the Logz.io app, including SSO and MFA. The MCP server then works as your user, in the account you picked on the approval page:
+A sign-in uses the same login as the Logz.io app: Google, SSO, or email and password, with MFA when your account requires it. Use the MCP server of your account's region; if your account lives in another region, the sign-in page names the server to use. The MCP server then works as your user, in the account you picked on the approval page:
 
 * Every tool acts with your role in that account, as in the Logz.io app. A read-only user cannot create or change dashboards and alerts.
 * Changes you make, such as a new alert, show your user name in the audit fields.
 * `get_account_info` returns your user next to the account.
 
-To work with another account, disconnect the MCP server in your client and sign in again.
+The approval page lists the accounts of the workspace you signed in to, Open 360 or SIEM. To work with another account, disconnect the MCP server in your client and sign in again.
 
 ### Token lifetime and refresh
 

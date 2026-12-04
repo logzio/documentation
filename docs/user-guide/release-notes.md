@@ -7,7 +7,7 @@ keywords: [release notes, logzio, logs, metrics, traces, logz.io, updates, relea
 toc_max_heading_level: 2
 ---
 
-## November 2026
+## December 2026
 
 ### Logz.io MCP server
 
