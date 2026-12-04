@@ -50,7 +50,7 @@ Install-Package OpenTelemetry.Exporter.OpenTelemetryProtocol
 
 ### Kafka OpenTelemery .NET Application
 You can download the (example)[https://logzio-aws-integrations-us-east-1.s3.amazonaws.com/dotnet-kafka.zip
-] of a instrumented .NET application with a Kafka producer and consumer.
+] of an instrumented .NET application with a Kafka producer and consumer.
 
 #### Configure OpenTelemetry in .NET
 Add the following OpenTelemetry configuration to your .NET application's `Program.cs`:

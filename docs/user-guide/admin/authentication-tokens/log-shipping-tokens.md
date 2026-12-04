@@ -44,7 +44,7 @@ To view your default token, go to [**<i class="li li-gear"></i> > Settings > Gen
 
 The default token is auto-populated in the [configuration instructions](https://app.logz.io/#/dashboard/send-your-data/log-sources/) in the app. You can replace the token with another enabled token.
 
-If you prefer to view the configuration instructions outside the app, note that you will need to replace the the `<<SHIPPING-TOKEN>>` parameter with one of your enabled log shipping tokens. See more in the [log shipping guide](https://docs.logz.io/shipping/).
+If you prefer to view the configuration instructions outside the app, note that you will need to replace the `<<SHIPPING-TOKEN>>` parameter with one of your enabled log shipping tokens. See more in the [log shipping guide](https://docs.logz.io/shipping/).
 
 
 ### Security advantages

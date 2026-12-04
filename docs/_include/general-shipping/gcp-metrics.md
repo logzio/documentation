@@ -5,7 +5,7 @@ This integration is based on [`logzio-google-metrics`](https://github.com/logzio
 
 **Before you begin, you'll need**:
 
-* Login to your GCP account.
+* Log in to your GCP account.
 
 ### Run Google Cloud Shell configuration
 

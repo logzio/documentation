@@ -430,7 +430,7 @@ OSX/Brew: `brew install snappy`
 
 Windows: `pip install python_snappy-0.5-cp36-cp36m-win_amd64.whl`
 
-**2.  Install the exporter and opentelemtry sdk**
+**2.  Install the exporter and OpenTelemetry SDK**
 
 ```
 pip install opentelemetry-exporter-prometheus-remote-write 

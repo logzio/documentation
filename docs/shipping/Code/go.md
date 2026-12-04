@@ -603,7 +603,7 @@ func setupOTelSDK(ctx context.Context) (shutdown func(context.Context) error, er
 ```
 
 #### Call Tracer Provider from main function
-Make sure the application will setup the instrumentation by calling `setupOTelSDK()` that was created in the previous step from your main function.
+Make sure the application will set up the instrumentation by calling `setupOTelSDK()` that was created in the previous step from your main function.
 
 ```go
 // Set up OpenTelemetry.
@@ -698,7 +698,7 @@ Replace `<<REGION>>` with the code of your AWS regions. [See all available Logz.
 
 #### Create a configuration file for the OpenTelemetry collector
 
-By default, the OpenTelemetry collector layer exports data to the Lambda console. To customize the collector configuration, you need to add a `collector.yaml` to your function and specifiy its location via the `OPENTELEMETRY_COLLECTOR_CONFIG_URI` environment variable.
+By default, the OpenTelemetry collector layer exports data to the Lambda console. To customize the collector configuration, you need to add a `collector.yaml` to your function and specify its location via the `OPENTELEMETRY_COLLECTOR_CONFIG_URI` environment variable.
 
 The `collector.yaml` file will have the following configuration:
 

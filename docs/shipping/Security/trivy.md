@@ -125,7 +125,7 @@ You can use the following options to update the Helm chart parameters:
 | `terminationGracePeriodSeconds` | Termination period (in seconds) to wait before killing Fluentd pod process on pod shutdown. | `30` |
 | `serviceAccount.create` | Specifies whether to create a service account for the cron job. | `true` |
 | `serviceAccount.name` | Name of the service account. | `""` |
-| `secret.enabled` | Specifies wheter to create a secret for the deployment | `true` |
+| `secret.enabled` | Specifies whether to create a secret for the deployment | `true` |
 | `secret.name` | Secret name | `"logzio-logs-secret-trivy"` |
 | `global.logzioLogsToken` | Your logz.io log shipping token | `""` |
 | `global.logzioRegion` | Your logz.io region code | `"us"` (defaults to us region) |
