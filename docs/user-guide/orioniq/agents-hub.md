@@ -63,11 +63,11 @@ The actions menu (**⋯**) holds the rest:
 
 ### Filter the list
 
-Use the filters above the table to narrow the list. **Agent Type**, **Triggered By**, **Agent Name**, and **Created By** each take several values, and show agents that match any of them:
+Use the filters above the table to narrow the list. **Account**, **Agent Type**, **Triggered By**, **Agent Name**, and **Created By** each take several values, and show agents that match any of them. A menu with no filter applied opens with nothing ticked, so one tick filters by that value. **Select All** ticks every value without changing the list, so you can untick a few from there. Ticks show at once and apply after a short pause, so you can tick several values in a row:
 
 | Filter | Description |
 |---|---|
-| **Account** | Show agents from specific accounts. The tab opens on every account you can search. The menu lists your logged-in account first, under **Select all**. To pick one account out of many, untick every account, then tick the one you want. |
+| **Account** | Show agents from specific accounts. The tab opens on every account you can search. The menu lists your logged-in account first, under **Select All**. Unticking the last account widens the filter back to every account. |
 | **Agent Type** | Show agents of the selected types. |
 | **Triggered By** | Show agents using the selected triggers. |
 | **Agent Name** | Show the selected agents. |
