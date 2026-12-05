@@ -8,7 +8,7 @@ keywords: [OrionIQ, memory, context, account memory, user memory, markdown, chat
 
 Memory gives OrionIQ context beyond what it can learn from your telemetry and integrations — your services and their owners, your operational conventions, and how you prefer answers. OrionIQ reads memory when answering in chat, so it can prioritize what matters to you and align its answers with your environment.
 
-To open Memory, navigate to **OrionIQ > Memory** in the left navigation menu.
+To open Memory, open **AI Agents > Memory** under **OrionIQ** in the left navigation menu of Open 360 or Cloud SIEM.
 
 :::note
 Memory shapes OrionIQ's answers in chat. Agents don't read memory documents yet.
