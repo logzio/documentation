@@ -6,7 +6,11 @@ description: Configure your OrionIQ theme, the assistant's name, AI spend limits
 keywords: [OrionIQ, settings, capping, budget, limits, theme, regions, assistant name]
 ---
 
-OrionIQ settings are grouped into four sections, reachable from **Settings** in OrionIQ.
+OrionIQ settings are grouped into four sections.
+
+:::note
+The standalone OrionIQ app now opens in Open 360, and its **Settings** address opens **Settings > Plan and usage > AI Capping** in the Logz.io console. See [AI Capping](/docs/open360/settings/ai-settings/).
+:::
 
 ## User
 

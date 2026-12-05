@@ -8,7 +8,7 @@ keywords: [OrionIQ, marketplace, agent templates, pre-built agents, incident, de
 
 The OrionIQ Marketplace provides a catalog of pre-built agent templates that you can install and start using right away. These templates cover common observability and security use cases, so you can get value from OrionIQ without building agents from scratch.
 
-To access the Marketplace, navigate to **OrionIQ > Marketplace** in the left navigation menu.
+To access the Marketplace, open **AI Agents > Marketplace** under **OrionIQ** in the left navigation menu of Open 360 or Cloud SIEM.
 
 ![OrionIQ Marketplace](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-marketplace.png)
 

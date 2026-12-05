@@ -8,7 +8,7 @@ keywords: [OrionIQ, agents hub, manage agents, invocations, agent results, monit
 
 The Agents Hub is the central place to manage and monitor all of your OrionIQ agents. From here you can view agent details, track invocation history, review results, and control agent activation.
 
-To open the Agents Hub, navigate to **OrionIQ > Agents Hub** in the left navigation menu.
+To open the Agents Hub, open **AI Agents > Agents Hub** under **OrionIQ** in the left navigation menu of Open 360 or Cloud SIEM.
 
 ![Agents Hub overview](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-agents-hub.png)
 
@@ -23,7 +23,7 @@ The **Agents** tab displays a list of all agents in your account, with the numbe
 | **Triggered By** | How the agent is triggered (Scheduled, API, Deployment, or Alert). |
 | **Created By** | The user who created the agent. Agents provisioned by the platform, such as alert root cause analysis agents, are attributed to Logz.io. |
 | **Activation** | Toggle to enable or disable the agent. A Marketplace agent whose free trial is over is marked **Trial ended**. For an alert's AI Analysis agent, the toggle also turns AI Agent Analysis on or off in the alert itself, so you need permission to edit the alert. A Cloud SIEM rule's agent is switched from the rule and shows **Managed from the alert definition**. If the change can't be saved, a message says why and offers **Try again**. |
-| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a tag with the number left: an hourglass for a free trial, or a gift for runs granted to your account. Hover the tag to see what the number means. Once they are used, it shows **Billed per run**. An agent type that costs nothing to run shows **Free**. Hover the column header for a summary of each state. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
+| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a **Free** tag with the number left beside it: an hourglass for a free trial, or a gift for runs granted to your account. Hover the tag to see what the number means. A trial's tooltip also says the agent turns off once its free runs are used. Once they are used, the cell shows a **Billed** tag. Hover the column header for a summary of each state. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
 | **Created At** | The date and time the agent was created. |
 | **Updated At** | The date and time the agent was last modified. A run on its own doesn't change this. |
 | **Updated By** | The user who last modified the agent. Empty when no edit has been recorded. |

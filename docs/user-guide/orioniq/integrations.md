@@ -8,9 +8,7 @@ keywords: [OrionIQ, integrations, connections, external systems, collaboration, 
 
 Integrations connect your OrionIQ agents to external systems, giving them access to additional context and enabling interoperability across your toolchain. For example, an agent can pull data from a ticketing system or push results to a collaboration platform.
 
-To access Integrations, navigate to **OrionIQ > Integrations** in the left navigation menu.
-
-In Open 360 and Cloud SIEM, open **AI Agents > AI Connectors** in the left navigation menu. The page is titled **Connectors**. The old `/integrations/ai` address redirects there.
+To access Integrations, open **AI Agents > AI Connectors** under **OrionIQ** in the left navigation menu of Open 360 or Cloud SIEM. The page is titled **Connectors**. The old `/integrations/ai` address redirects there.
 
 ![OrionIQ Integrations](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-utilities.png)
 

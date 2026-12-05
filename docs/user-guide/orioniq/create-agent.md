@@ -8,7 +8,7 @@ keywords: [OrionIQ, AI agents, create agent, agent builder, triggers, scheduled,
 
 OrionIQ agents are AI-powered tasks that analyze your observability data and generate reports based on the instructions you provide. You can create an agent using natural language, configure how and when it runs, and set up notifications for its results.
 
-To create a new agent, navigate to **OrionIQ > Create New Agent** in the left navigation menu.
+To create a new agent, open the [Agents Hub](/docs/user-guide/orioniq/agents-hub/) and click **Build an Agent**.
 
 ## Build your agent
 
