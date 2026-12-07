@@ -31,6 +31,8 @@ The **Agents** tab displays a list of all agents in your account, with the numbe
 | **Daily Cap** | Per-agent daily invocation limit, configured in each agent's settings. |
 | **Actions** | The agent's **Triggers** menu and its actions menu. |
 
+If the agent list can't be loaded, the table shows **Couldn't load the agents.** and a **Retry** button instead of an empty list.
+
 When an account is deactivated, its agents are switched off. For a main account, the agents of its sub-accounts and security accounts are switched off too. Reactivating the account leaves them off, so turn each one back on with its **Activation** toggle.
 
 **Created At**, **Updated At**, and **Last Run** show relative time, such as **2h ago** or **Yesterday**. Hover a date to see the exact date and time.
@@ -80,7 +82,7 @@ While any filter is applied, the filter row ends with **Clear filters**, which r
 
 ### Capping
 
-Capping lives in **OrionIQ > Settings > Capping**, where admins manage AI spend and invocation limits across the account. The Agents tab header shows admins a **Capping moved to Settings** note, and its **Capping** link opens those settings. See [Capping](/docs/user-guide/orioniq/settings/#capping).
+Capping lives in **Settings > Plan and usage > AI Capping**, where admins manage AI spend and invocation limits across the account. The Agents tab header shows admins a **Capping moved to Settings** note, and its **Capping** link opens those settings. See [Capping](/docs/user-guide/orioniq/settings/#capping).
 
 ### Permissions
 
