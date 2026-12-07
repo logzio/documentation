@@ -77,7 +77,7 @@ The API token belongs to one Logz.io account, and a sign-in works with the accou
 * **Logs**: the log search tools accept an optional `account_id` to search another account your token may search, such as a sub account. Use `get_associated_accounts` to list them; it needs an admin API token, so read-only and regular tokens can't use it. Without `account_id`, the token's own account is searched. `scroll_logs` always reads the token's own account.
 * **OrionIQ agents**: `list_ai_agents` lists only the agents of the token's own account. A run reads the accounts given in `log_account_ids` and `metric_account_ids`. Without them, it reads the data the agent is set up to read in OrionIQ; if the agent has none set up, the run fails and the result asks for account IDs. An agent that reads only logs or only metrics accepts only that kind of account.
 
-With a sign-in, the account you picked stays for the whole connection. To work with another account, re-authenticate in your client.
+With a sign-in, the account you picked stays for the whole connection. To work with another account, sign in again from your client.
 
 ## Available tools
 
@@ -220,26 +220,27 @@ AWS Bedrock Agent
 or Similar Client         MCP Server                    User
        |                                  |                           |
        |── GET /.well-known/...  ────────>|                           |
-       |<─ OAuth metadata ───────────────|                           |
+       |<─ OAuth metadata ────────────────|                           |
        |                                  |                           |
        |── POST /register ───────────────>|                           |
-       |<─ { client_id, client_secret } ─|                           |
+       |<─ { client_id, client_secret } ──|                           |
        |                                  |                           |
        |── redirect user to /authorize ──────────────────────────────>|
        |                                  |<── signs in with Logz.io ─|
-       |                                  |    or enters an API token |
        |                                  |── approval page ─────────>|
-       |                                  |<── Approve ──────────────|
+       |                                  |<── Approve ───────────────|
        |<── redirect with ?code=... ──────────────────────────────────|
        |                                  |                           |
        |── POST /token (code + PKCE) ────>|                           |
        |<─ { access_token, refresh_token }|                           |
        |                                  |                           |
-       |── POST /mcp  Authorization: Bearer <token>  ──────────────>|
+       |── POST /mcp  Authorization: Bearer <token>  ────────────────>|
        |                                  |                           |
-       |── POST /token (refresh_token) ──>|   (when the access       |
+       |── POST /token (refresh_token) ──>|   (when the access        |
        |<─ { access_token, refresh_token }|    token expires)         |
 ```
+
+With an API token, the form on the authorize page replaces the sign-in and the approval page: the code is issued at once.
 
 1. The agent discovers OAuth metadata at `/.well-known/oauth-authorization-server`.
 2. The agent registers as a client via `POST /register`.
@@ -254,13 +255,13 @@ The API token or the Logz.io session is **never sent to the agent** — it is en
 
 ### Sign in with Logz.io
 
-A sign-in uses the same login as the Logz.io app: Google, SSO, or email and password, with MFA when your account requires it. Use the MCP server of your account's region; if your account lives in another region, the sign-in page names the server to use. The MCP server then works as your user, in the account you picked on the approval page:
+A sign-in uses the same login as the Logz.io app: Google, SSO, or email and password (with Logz.io's MFA when your account requires it; Google and SSO bring their own second factor). Use the MCP server of your account's region; if your account lives in another region, the sign-in page names the server to use. The MCP server then works as your user, in the account you picked on the approval page:
 
 * Every tool acts with your role in that account, as in the Logz.io app. A read-only user cannot create or change dashboards and alerts.
 * Changes you make, such as a new alert, show your user name in the audit fields.
 * `get_account_info` returns your user next to the account.
 
-The approval page lists the accounts of the workspace you signed in to, Open 360 or SIEM. To work with another account, disconnect the MCP server in your client and sign in again.
+The approval page lists the accounts of the workspace you signed in to, Open 360 or SIEM. To work with another account, sign in again from your client.
 
 ### Token lifetime and refresh
 
