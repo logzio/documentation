@@ -23,21 +23,21 @@ Integrations are organized into the following categories:
 
 | Category | Examples |
 |---|---|
-| **Observability** | Logz.io, Datadog, Grafana, AWS CloudWatch, New Relic |
+| **Observability** | Logz.io, Datadog, Grafana, AWS, New Relic |
 | **Incident Management** | PagerDuty, Opsgenie, FireHydrant, incident.io, Rootly |
 | **Communication** | Slack, Microsoft Teams |
 | **Service Management** | Jira Cloud, Jira Service Management, Intercom, Asana |
 | **Knowledge & Content** | Confluence Cloud, Agility CMS |
 | **Developer Tools** | GitHub, GitLab, Argo CD |
-| **Cloud & Infrastructure** | AWS EC2, AWS ECS, AWS EKS, AWS Lambda |
-| **Databases & Warehouses** | AWS DynamoDB, AWS RDS, Azure SQL Database, ClickHouse, Databricks |
+| **Cloud & Infrastructure** | AWS, Azure Kubernetes Service, Azure Virtual Machines, DigitalOcean |
+| **Databases & Warehouses** | AWS, Azure SQL Database, ClickHouse, Databricks |
 | **Security & Identity** | 1Password, AbuseIPDB, Aikido Security |
 | **Analytics & BI** | Amplitude, Databox, Fathom |
 | **AI & Machine Learning** | Anthropic, AI21 Labs |
 | **Files & Docs** | Airtable, Box, Canva |
 | **Sales & CRM** | Salesforce, Gong, Apollo.io |
 | **Marketing & Social** | ActiveCampaign, Ahrefs |
-| **Finance & Payments** | AWS Cost Explorer, Azure Cost Management, Alpaca |
+| **Finance & Payments** | AWS, Azure Cost Management, Alpaca |
 | **HR & People** | BambooHR, Ashby, Breezy HR |
 
 Use the search bar to find a specific integration, or pick one or more categories from the **Categories** menu to filter the list. Each category shows how many integrations it holds. Turn on **My Integrations** in the same menu to see only the categories your account's integrations are in, and click **Select All** to show the whole catalog again. The catalog is ordered by popularity, so the integrations most accounts connect appear first.
@@ -51,6 +51,23 @@ Click **Connect** on an integration and provide its credentials. Which method an
 | **API Key** | Connect using the provider's API token. This is what most integrations use. |
 | **Basic Auth** | Connect with an email address and API token. |
 | **None** | A few public data sources, such as MITRE ATT&CK, Hacker News, the Tor exit list, and endoflife.date, need no credentials at all. |
+
+### Connect AWS
+
+One **AWS** integration covers every AWS product OrionIQ reads: EC2, S3, CloudWatch, Lambda, RDS, DynamoDB, ECS, EKS, Elastic Load Balancing, IAM, CloudTrail, Config, Cost Explorer, Security Hub, SNS, SQS, Systems Manager, GuardDuty, and WAF. It replaces the separate integration each of these products used to have. A connection holds one credential and one region, and agents use only the products that credential can read.
+
+At the top of the connect dialog, choose how OrionIQ authenticates. The dialog shows only that method's fields. When you edit a connection, it opens on the method the connection uses, and you can switch.
+
+| Method | What you set |
+|---|---|
+| **IAM role** (recommended) | **IAM Role ARN**: the role OrionIQ assumes in your AWS account. The dialog also shows your account's **External ID**, read-only, with a copy button. Use it as the `sts:ExternalId` condition in the role's trust policy. OrionIQ generates it for your Logz.io account, so it can't be changed. |
+| **Access keys** | **Access Key ID** and **Secret Access Key** of a dedicated IAM user. Use long-lived IAM user keys: temporary STS credentials expire and break the connection. |
+
+Both methods also need a **Region**. Most AWS products are region-scoped, so the connection sees only that region's resources. Expand **How to connect** in the dialog for the role's trust policy and the read-only policy to attach for each product.
+
+After **Test connection**, click **View permissions** to see each AWS product with its access (**Granted**, **No access**, or **Couldn't check**) and the IAM actions the credential is allowed. For a saved connection, **Recheck** reads them again. If the credential works but lacks a permission, the test button reads **Missing Permissions** and the dialog names the permission to add. A credential that can't read any AWS product can't be saved.
+
+In the **Management** tab, the **Connection** column shows **IAM Role** or **Access & Secret Keys** for an AWS connection.
 
 ### Connect your own API
 
