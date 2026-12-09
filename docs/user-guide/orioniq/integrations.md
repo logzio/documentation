@@ -60,7 +60,7 @@ At the top of the connect dialog, choose how OrionIQ authenticates. The dialog s
 
 | Method | What you set |
 |---|---|
-| **IAM role** (recommended) | **IAM Role ARN**: the role OrionIQ assumes in your AWS account. The dialog also shows your account's **External ID**, read-only, with a copy button. Use it as the `sts:ExternalId` condition in the role's trust policy. OrionIQ generates it for your Logz.io account, so it can't be changed. |
+| **IAM role** (recommended) | **IAM Role ARN**: the role OrionIQ assumes in your AWS account. The dialog also shows your account's **External ID**, read-only, with a copy button. The role's trust policy trusts Logz.io's AWS account (`arn:aws:iam::406095609952:root`) with this External ID as its `sts:ExternalId` condition. OrionIQ generates the External ID for your Logz.io account, so it can't be changed. |
 | **Access keys** | **Access Key ID** and **Secret Access Key** of a dedicated IAM user. Use long-lived IAM user keys: temporary STS credentials expire and break the connection. |
 
 Both methods also need a **Region**. Most AWS products are region-scoped, so the connection sees only that region's resources. Expand **How to connect** in the dialog for the role's trust policy and the read-only policy to attach for each product.
