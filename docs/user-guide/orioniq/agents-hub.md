@@ -110,7 +110,7 @@ An invocation ends in one of the following outcomes:
 
 ![Invocations tab showing agent run history](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-invocations.png)
 
-Every row has a **Feedback** button, which opens the run at its feedback note once the run finishes (see [Provide feedback](#provide-feedback)). Finished runs also show **Re-invoke**, except runs of alert-triggered agents.
+The **Score Last Run** column shows **Yes** with a green check or **No** with a cross once someone has rated the run. You rate a run in its details panel (see [Provide feedback](#provide-feedback)). Finished runs show **Re-invoke**, except runs of alert-triggered agents.
 
 ### Invocations of a deleted agent
 
@@ -160,9 +160,12 @@ The toolbar's **Agent definition** and **Agent invocations** links take you from
 
 ## Provide feedback
 
-Once a run finishes, a **Was this useful?** rating sits in the panel's footer, visible on every tab — it rates the run as a whole, not one tab's content. You can't rate a run that's still in progress.
+Once a run finishes, the panel's footer asks **Did the agent get it right?** on every tab, with **Yes** and **No**. Your answer rates the run as a whole, not one tab's content, and the agent learns from it. You can't rate a run that's still in progress.
 
-Clicking a thumb registers immediately and opens a note composer. Add a free-text note explaining the rating — a rating alone doesn't teach the agent anything, only a written note does — or click **Skip** to leave just the rating. You can return to a rated run at any time to add, view, or edit its note. Read-only users can't rate a run, but they can still open a note someone left on it.
+* **Yes** saves the rating and folds the question into a small tab. Click the tab to open it again.
+* **No** saves the rating and opens a note: **What was actually going on?** Write the correction and click **Send**, or click **Skip** to keep just the rating.
+
+A rating alone doesn't teach the agent anything, only a written note does. You can return to a rated run at any time to view or edit its note. Changing an answer to **Yes** clears the note. Read-only users can't rate a run, but they can still read a note someone left on it.
 
 Feedback helps improve AI performance over time and gives you a way to track agent reliability. A note that teaches the agent something becomes a lesson, applied to that agent's future runs — see [Learning](/docs/user-guide/orioniq/create-agent/#learning) in the agent's configuration for the on/off toggle and how lessons are billed.
 
