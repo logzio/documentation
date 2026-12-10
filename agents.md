@@ -1144,3 +1144,4 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Pattern: a commit's own changeset can describe a branch the code doesn't take. #1328's composer has an "Anything it should always check?" prompt for **Yes**, but clicking **Yes** closes the composer and clears the note, so it shows only on old runs. Read the hook's state transitions before documenting a prompt.
 * PR #991 had no unresolved comments and no new reviews. Commits go to its existing branch `claude/gracious-thompson-wgh1am`. amir-noyman is already assigned.
 
+* Slack: posted a new message in #orion-iq-team (`C09UU6NMV1T`) with the PR, mentioning amir-noyman, galangel, ralongit, Gavriel-M, RoyiSitbon. The preview was still building, so the message gives the stable preview address and says so. There is still no Slack edit tool.
