@@ -25,7 +25,7 @@ Agent templates are organized into the following categories:
 
 Each card shows two tags: **Data** (Logs, Metrics, or Multi agent for an agent that reads both) and **Trigger** (Scheduled, On demand, or Per alert). A card whose template sets neither shows no tags. The Review step shows the same tags. Cloud SIEM has no Logz.io metrics, so there an agent that reads logs and metrics is tagged Logs.
 
-Use the search bar at the top of the page to find specific agent templates, or click a category tab to filter the list.
+Use the search box at the start of the category row to find templates by name or description, or click a category to filter the list.
 
 The Marketplace groups its templates into an **Open 360** section and a **Cloud SIEM** section, by the workspace each template runs in. The section for the workspace you are in comes first.
 

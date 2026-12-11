@@ -21,7 +21,7 @@ Each memory document has a scope that decides who can see and edit it.
 | Scope | Visibility |
 |---|---|
 | **Account** | Shared with your account. Everyone can view it; only admins can edit it. It shapes chat answers for all users. |
-| **User** | Your file. Only you can view or edit it. It tailors your own chat answers. |
+| **User** | Your file. Only you can view or edit it. It follows you across every sub account of your organization and tailors your own chat answers. |
 
 Every account starts with a protected account document, `ACCOUNT.md`, which you can edit but not delete. Your personal document is `USER.md`.
 
@@ -33,6 +33,8 @@ Every account starts with a protected account document, `ACCOUNT.md`, which you 
 | **Scope** | Account or User. |
 | **Last updated** | When the document was last changed. |
 | **Changed by** | Who last changed it. |
+
+Files named `<folder>/<file>`, such as `alerts/1837.md`, are grouped under a folder row that shows how many files it holds. Folders start closed; click one to open it. A search opens every folder so the matching files are in view.
 
 ## Edit a document
 
