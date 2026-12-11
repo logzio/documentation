@@ -87,7 +87,7 @@ Each tool also has a display title, such as **Search Logs**, that clients show i
 
 * **Read-only:** every tool that only reads, so your AI assistant can run it without asking.
 * **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard` and `create_dashboard_folder`. Of these, `update_alert` and `update_dashboard` replace the whole alert or dashboard, and `disable_alert` stops an alert's notifications, so they are marked destructive.
-* **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage.
+* **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage. They are not marked read-only, so clients treat them like tools that change data.
 
 Most clients ask you to confirm before they run a tool that changes data or is billed.
 
@@ -177,7 +177,7 @@ The metrics dashboard and alert tools need an API token with the **Admin** or **
 
 ### OpenSearch Dashboards
 
-Tools for reading the account's OpenSearch Dashboards (OSD) dashboards, the Kibana-style log dashboards. They are separate from the dashboards in [Dashboards & folders](#dashboards--folders) and [Metrics dashboards & alerts](#metrics-dashboards--alerts). These tools only read. To create a dashboard, use `create_dashboard`.
+Tools for reading the account's OpenSearch Dashboards (OSD) dashboards, the Kibana-style log dashboards. They are separate from the dashboards in [Dashboards & folders](#dashboards--folders) and [Metrics dashboards & alerts](#metrics-dashboards--alerts). These tools only read: OSD dashboards can't be created or changed through the MCP server. `create_dashboard` creates a dashboard in [Dashboards & folders](#dashboards--folders), not an OSD dashboard.
 
 | Tool | Description | Parameters | API Link |
 | ---- | ----------- | ---------- | ---------- |
