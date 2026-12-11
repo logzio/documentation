@@ -32,7 +32,7 @@ Logz.io Azure VM extension currently only supports Linux-based VMs.
 * Resource group created under your Logz.io account in Azure.
   
   
-### Login to Logz.io from your Azure account
+### Log in to Logz.io from your Azure account
   
 Log in to Logz.io using either the SSO in your Azure account or a link to the Logz.io platform.
   

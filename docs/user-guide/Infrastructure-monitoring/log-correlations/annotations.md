@@ -7,7 +7,7 @@ keywords: [metrics, infrastructure monitoring, annotations, Prometheus, monitori
 ---
 
 
-Annotations can mark events on your Metrics dashboards based on data from a logging account. For example, an annotation can indicate when a particular error log or configuration change occured based on logs written to your main logging account.
+Annotations can mark events on your Metrics dashboards based on data from a logging account. For example, an annotation can indicate when a particular error log or configuration change occurred based on logs written to your main logging account.
 
 
 
@@ -41,7 +41,7 @@ Go to the dashboard's settings:
 
 ### Decide which logs should trigger the annotation
 
-You'll be using a OpenSearch Dashboards search query to select the logs you want to mark on your dashboard. They will appear as vertical markers on the dashboard's timeline to indicate when they were sent.
+You'll be using an OpenSearch Dashboards search query to select the logs you want to mark on your dashboard. They will appear as vertical markers on the dashboard's timeline to indicate when they were sent.
 
 Type in an _OpenSearch Dashboards_ query in Lucene syntax.
 It's best if you double-check your query results in [OpenSearch Dashboards](/docs/user-guide/log-management/opensearch-dashboards/) to make sure it is specific enough.

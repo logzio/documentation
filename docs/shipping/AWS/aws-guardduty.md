@@ -105,7 +105,7 @@ Your GuardDuty logs will be sent in accordance with your GuardDuty configuration
 GuardDuty publishes its findings to EventBridge every 6 hours. If you want to configure it differently:
 1. Go to your GuardDuty settings.
 2. Scroll down to **Findings export options**. Click on **Edit** of **Frequency**.
-3. Choose your prefered frequency to export GuardDuty findings.
+3. Choose your preferred frequency to export GuardDuty findings.
 
 You can export a sample finding by going to GuardDuty **settings** and clicking the **Generate sample findings**.
 
