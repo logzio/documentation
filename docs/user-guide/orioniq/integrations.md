@@ -69,6 +69,20 @@ After **Test connection**, click **View permissions** to see each AWS product wi
 
 In the **Management** tab, the **Connection** column shows **IAM Role** or **Access & Secret Keys** for an AWS connection.
 
+#### Read live EKS cluster state
+
+The EKS policy covers the AWS control plane only. To let agents read what runs inside a cluster (pods, container logs, events, workloads, and nodes), prepare one EC2 instance per cluster. OrionIQ runs read-only `kubectl` on it through Systems Manager Run Command and never connects to the cluster's API server itself.
+
+| Step | What you set |
+|---|---|
+| **Instance** | A small instance that can reach the cluster's API endpoint, with the SSM Agent running. Don't use a worker node. |
+| **Instance role** | Its own role with `AmazonSSMManagedInstanceCore` and `eks:DescribeCluster` on the cluster. |
+| **Tags** | `OrionIQ` = `allowed`, so Run Command can target it, and `OrionIQKubectlCluster` = the cluster's name, so OrionIQ can find it. |
+| **Cluster access** | An access entry for the instance role with `AmazonEKSViewPolicy`, plus a role that reads nodes. Don't grant `AmazonEKSAdminViewPolicy`, since it includes Secrets. |
+| **kubectl** | Installed and configured for the cluster as root. |
+
+This builds on the Systems Manager policy, and the connection's **Agent permissions** must be **Read & Write**, because running a command on an instance counts as a write to AWS (see [Agent permissions](#agent-permissions)). The cluster stays read-only through the access you grant it, and OrionIQ shows each command and asks for approval before it runs. **How to connect** in the dialog has the full commands.
+
 ### Connect your own API
 
 The **Custom API** integration, under **Developer Tools**, connects an HTTPS API of your own. It is available to every account. The agent calls the endpoints that its instructions describe.
