@@ -1,12 +1,12 @@
 ---
 sidebar_position: 8
 title: Logz.io MCP Server
-description: Use Logz.io MCP to quickly and easily query your logs, metrics, dashboards, and alerts, and run OrionIQ AI agents.
+description: Use Logz.io MCP to quickly and easily query your logs, metrics, dashboards, and alerts, manage Cloud SIEM security rules, and run OrionIQ AI agents.
 image: https://dytvr9ot2sszz.cloudfront.net/logz-docs/social-assets/docs-social.jpg
-keywords: [logz.io, mcp, model context protocol, llm tools, observability, logs, metrics, prometheus, promql, dashboards, opensearch dashboards, alerts, elasticsearch, ai agents, orioniq, root cause analysis, integrations]
+keywords: [logz.io, mcp, model context protocol, llm tools, observability, logs, metrics, prometheus, promql, dashboards, opensearch dashboards, alerts, elasticsearch, siem, security rules, security events, ai agents, orioniq, root cause analysis, integrations]
 ---
 
-The Logz.io Public API MCP (Model Context Protocol) server allows LLM clients (Claude, Cursor, ChatGPT, etc.) to access observability data - logs, metrics, dashboards, and alerts, and to run OrionIQ AI agents, in a standardized way. With MCP, AI agents can fetch context and trigger actions without custom integrations.
+The Logz.io Public API MCP (Model Context Protocol) server allows LLM clients (Claude, Cursor, ChatGPT, etc.) to access observability data - logs, metrics, dashboards, and alerts, to manage Cloud SIEM security rules, and to run OrionIQ AI agents, in a standardized way. With MCP, AI agents can fetch context and trigger actions without custom integrations.
 
 ### Prerequisites
 
@@ -75,6 +75,7 @@ The API token belongs to one Logz.io account, and a sign-in works with the accou
 
 * **Metrics**: every metrics tool requires an `account_id`, the metrics account to query. Use `get_metrics_accounts` to list the metrics accounts that your token can query. A metrics account is on the list if your token's account is one of its authorized accounts. This tool also works with read-only tokens.
 * **Logs**: the log search tools accept an optional `account_id` to search another account your token may search, such as a sub account. Use `get_associated_accounts` to list them: the token's own account, its searchable sub accounts, timeless accounts and restored archives. It works with any API token, including read-only tokens. Without `account_id`, the token's own account is searched. `scroll_logs` always reads the token's own account.
+* **Cloud SIEM**: the security tools act on the connected account only, and only when it is a Cloud SIEM account. Use an API token of the SIEM account, or pick **Cloud SIEM** on the approval page when you [sign in](#sign-in-with-logzio).
 * **OrionIQ agents**: `list_ai_agents` lists only the agents of the token's own account. A run reads the accounts given in `log_account_ids` and `metric_account_ids`. Without them, it reads the data the agent is set up to read in OrionIQ; if the agent has none set up, the run fails and the result asks for account IDs. An agent that reads only logs or only metrics accepts only that kind of account.
 
 With a sign-in, the account you picked stays for the whole connection. To work with another account, sign in again from your client.
@@ -86,7 +87,7 @@ The MCP server exposes tools grouped by domain. Each tool follows the MCP reques
 Each tool also has a display title, such as **Search Logs**, that clients show in their UI, and hints that tell the client what the tool does to your data:
 
 * **Read-only:** every tool that only reads, so your AI assistant can run it without asking.
-* **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard` and `create_dashboard_folder`. Of these, `update_alert` and `update_dashboard` replace the whole alert or dashboard, and `disable_alert` stops an alert's notifications, so they are marked destructive.
+* **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard`, `create_dashboard_folder`, `create_security_rule`, `update_security_rule`, `enable_security_rule` and `disable_security_rule`. Of these, `update_alert`, `update_dashboard` and `update_security_rule` replace the whole alert, dashboard or rule, and `disable_alert` and `disable_security_rule` stop notifications, so they are marked destructive.
 * **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage. They are not marked read-only, so clients treat them like tools that change data.
 
 Most clients ask you to confirm before they run a tool that changes data or is billed.
@@ -208,6 +209,29 @@ Severities are `INFO`, `LOW`, `MEDIUM`, `HIGH` and `SEVERE`.
 Any API token can read alerts, including read-only tokens, and so can any signed-in user. Creating, updating, enabling and disabling alerts needs a token that can manage alerts, or a signed-in user who can. An alert changed by a signed-in user shows that user in its audit fields. These tools change your account's alerts, so your AI assistant can ask you to confirm before it runs one. The MCP server can't delete alerts: delete them in Logz.io.
 :::
 
+### Cloud SIEM security rules
+
+Tools for [Cloud SIEM](/docs/user-guide/cloud-siem/) [security rules](/docs/user-guide/cloud-siem/security-rules/manage-security-rules/), the security events they trigger, and [lookup lists](/docs/user-guide/cloud-siem/lookup-lists/lookups). They work only when the MCP server is connected to a Cloud SIEM account: with an API token of that account, or with a sign-in where you picked **Cloud SIEM** on the approval page. Connected to any other account, they return an error that says so.
+
+| Tool | Description | Parameters | API Link |
+| ---- | ----------- | ---------- | ---------- |
+| `search_security_rules` | Search the account's security rules. Returns a summary of each rule: ID, title, description, severities, whether it is enabled, tags, MITRE tags, and `isProtected` (a rule preconfigured by Logz.io). | `search_term` (string, optional, part of the rule name), `severities` (array, optional), `tags` (array, optional), `enabled` (boolean, optional), `sort_by` (`NAME`, `SEVERITY`, `CREATED_AT` or `UPDATED_AT`, optional), `sort_direction` (`ASC` or `DESC`, optional), `page_number` (int, optional), `page_size` (int, optional, 1–100, default 25) |  |
+| `get_security_rule_by_id` | Retrieve the full definition of a rule: its queries, thresholds per severity, notifications, schedule, MITRE tags and runbook. | `id` (int, required) |  |
+| `search_security_events` | Search security events: which rules triggered, newest first. Each event has the rule ID, name, severity, hits, group-by values, MITRE tags and an `alertEventId`. | `from` (int, optional, UNIX seconds), `to` (int, optional, UNIX seconds, needs `from`, default now), `rule_ids` (array, optional), `severities` (array, optional), `search_term` (string, optional, part of the rule name), `include_muted` (boolean, optional), `sort_by` (`DATE` or `SEVERITY`, optional), `sort_direction` (`ASC` or `DESC`, optional), `page_number` (int, optional), `page_size` (int, optional) |  |
+| `get_security_event_logs` | Retrieve the logs that triggered one security event. | `event_id` (string, required, the `alertEventId` from `search_security_events`), `page_number` (int, optional), `page_size` (int, optional) |  |
+| `search_lookup_lists` | Search the account's lookup lists, or, with `list_id`, the elements of one list. | `list_id` (string, optional), `search_term` (string, optional, part of a list name, or with `list_id` part of an element's value or comment), `values` (array, optional, with `list_id`: exact element values), `include_expired` (boolean, optional, with `list_id`), `page_number` (int, optional), `page_size` (int, optional) |  |
+| `create_security_rule` | Create a security rule. `get_security_rule_schema_example` returns a rule you can start from. | `rule` (object, required) | [Link](https://api-docs.logz.io/docs/logz/create-security-rule) |
+| `update_security_rule` | Replace a rule. Fields left out return to their defaults, so start from the rule that `get_security_rule_by_id` returns and change only what you need. In a rule preconfigured by Logz.io, the title, queries, filters, group-by, aggregation, trigger operator, correlations and MITRE tags can't change; thresholds, notifications, tags and the schedule can. | `id` (int, required), `rule` (object, required) | [Link](https://api-docs.logz.io/docs/logz/update-security-rule) |
+| `enable_security_rule` | Enable a rule. | `id` (int, required) |  |
+| `disable_security_rule` | Disable a rule. It stops triggering and sending notifications until you enable it again. | `id` (int, required) |  |
+| `get_security_rule_schema_example` | Retrieve an example rule for `create_security_rule`, with notes on the allowed values. | None |  |
+
+Severities are `INFO`, `LOW`, `MEDIUM`, `HIGH` and `SEVERE`. The search tools return `total` and one page of results; ask for the next `page_number` until you have read `total`.
+
+:::note
+Your plan limits how many security rules can be enabled at once, and the rules preconfigured by Logz.io count toward the limit. At the limit, `enable_security_rule` is refused, and `create_security_rule` and `update_security_rule` save the rule disabled; the tools say so in their result. A rule you disable can't be enabled again until the account is back under the limit. The MCP server can't delete security rules or change lookup lists: do that in Logz.io.
+:::
+
 ### OrionIQ AI agents
 
 Tools for running [OrionIQ](/docs/user-guide/orioniq/) agents, such as a root cause analysis:
@@ -276,7 +300,7 @@ With an API token, the form on the authorize page replaces the sign-in and the a
 2. The protected resource metadata names the MCP server URL (for example `https://api.logz.io/mcp`) and its authorization server. The agent reads the authorization server's metadata at `/.well-known/oauth-authorization-server`.
 3. The agent registers as a client via `POST /register`.
 4. The user is redirected to `/authorize`, where they sign in with Google, SSO, or their email and password, or enter a Logz.io API token.
-5. After a sign-in, an approval page shows which client asked for access and where the result goes. A user with several accounts picks the one to work with. Only **Approve** grants access.
+5. After a sign-in, an approval page shows which client asked for access and where the result goes. A user with several accounts, or with Cloud SIEM, picks the account to work with. Only **Approve** grants access.
 6. The server issues an authorization code and redirects back to the agent.
 7. The agent exchanges the code for an access token and a refresh token via `POST /token`.
 8. The agent attaches `Authorization: Bearer <token>` to every MCP request.
@@ -292,7 +316,7 @@ A sign-in uses the same login as the Logz.io app: Google, SSO, or email and pass
 * Changes you make, such as a new alert, show your user name in the audit fields.
 * `get_account_info` returns your user next to the account.
 
-The approval page lists the accounts of the workspace you signed in to, Open 360 or SIEM. To work with another account, sign in again from your client.
+The approval page lists the accounts of the workspace you signed in to, Open 360 or SIEM. If you also have Cloud SIEM, the list ends with **Cloud SIEM (your security account)**: pick it to connect the MCP server to your SIEM account, the account the [Cloud SIEM tools](#cloud-siem-security-rules) work with. It opens the same SIEM account as switching to Cloud SIEM in the Logz.io app. If Logz.io can't open it, for example because your SIEM account has different sign-in settings such as MFA or SSO, the page says so and no access is granted. To work with another account, sign in again from your client.
 
 ### Token lifetime and refresh
 
