@@ -86,7 +86,7 @@ The MCP server exposes tools grouped by domain. Each tool follows the MCP reques
 
 Each tool also has a display title, such as **Search Logs**, that clients show in their UI, and hints that tell the client what the tool does to your data:
 
-* **Read-only:** every tool that only reads, so your AI assistant can run it without asking.
+* **Read-only:** tools that only read your data. Most clients run them without asking you first.
 * **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard`, `create_dashboard_folder`, `create_security_rule`, `update_security_rule`, `enable_security_rule` and `disable_security_rule`. Of these, `update_alert`, `update_dashboard` and `update_security_rule` replace the whole alert, dashboard or rule, and `disable_alert` and `disable_security_rule` stop notifications, so they are marked destructive.
 * **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage. They are not marked read-only, so clients treat them like tools that change data.
 
