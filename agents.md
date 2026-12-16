@@ -80,6 +80,7 @@ An endpoint existing in `public.routes.ts` is not proof a feature is available t
 
 * ~~**Agent lessons**~~ — **closed 2026-09-22.** `Artemis`#333 (ORIONIQ-1670) shipped the Learning section in the agent edit form and flipped `learn_from_feedback` to on-by-default. Documented in `create-agent.md` (new "Learning" section) and cross-linked from `agents-hub.md`'s feedback paragraph. Left here as the worked example of the rule: an endpoint existing in `public.routes.ts`/`ai.routes.ts` is not proof of a customer-visible feature — check for a UI before documenting, and revisit once one lands, as happened here after ~4 weeks (first flagged 2026-08-27).
 * The in-app API reference (`Artemis` `apps/orioniq/.../AgentEdit/api-endpoints.ts`) is a good signal here: it lists what the product actually exposes.
+* **Public ad hoc agent runs: deferred, do not document.** `Artemis`#1307 is live on `orioniq-be` (`POST /v1/orioniq-be/agent-runs`, `GET /v1/orioniq-be/agent-runs/:runId`, `POST /v1/orioniq-be/marketplace-templates/search`), but yotamloe and galangel agreed in Slack on 2026-12-16 to hold its public docs. The three `api.md` sections were taken out of PR #991 the same day. Don't add them back, and don't add the Invocations **Ad hoc** rows to `agents-hub.md` either, until the team says to publish. The removed `api.md` text is in commit `624ccdfb` if it's needed later.
 
 ## Known gaps not yet documented
 
@@ -1194,3 +1195,7 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Pattern: the canonical public API notes now live in `apps/orioniq-be/docs/agents/public-api.md`, not `CLAUDE.md`. Read it first for a new `/v1` route; it states the status codes and limits the Swagger page repeats.
 * PR #991 had no unresolved comments and no new reviews, and is level with `master`. Commits go to its existing branch `claude/gracious-thompson-wgh1am`. Added yotamloe as an assignee.
 * Slack: posted a new message in #orion-iq-team (`C09UU6NMV1T`) with the PR, mentioning yotamloe (`UM1KMC685`), galangel, ralongit, Gavriel-M, amir-noyman, RoyiSitbon, kevkle. The preview was rebuilding, so the message gives the stable preview address and says so. There is still no Slack edit tool.
+
+### 2026-12-16 — ad hoc API docs deferred
+
+* On request (yotamloe, agreed by galangel in the #orion-iq-team thread on the PR #991 post): removed **List Marketplace templates**, **Run an agent once** and **Get an ad hoc run** from `api.md`, along with the intro, read-only, `403` and `429` mentions, and put the description and keywords back as they were. The two em-dash fixes from the same commit stay. Added the feature to "Shipped in code but NOT in the product — do not document". The "Waiting on release" note above for the Invocations **Ad hoc** rows is on hold too.
