@@ -2,11 +2,11 @@
 sidebar_position: 9
 title: OrionIQ API
 image: https://dytvr9ot2sszz.cloudfront.net/logz-docs/social-assets/docs-social.jpg
-description: List agents, trigger OrionIQ agents, poll for results, send follow-ups, and submit feedback using the OrionIQ API.
-keywords: [OrionIQ, API, agents, list agents, agent ID, trigger agent, agent run, feedback, api token, automation]
+description: List agents, trigger OrionIQ agents, run a template or custom agent once, poll for results, send follow-ups, and submit feedback using the OrionIQ API.
+keywords: [OrionIQ, API, agents, list agents, agent ID, trigger agent, agent run, ad hoc run, marketplace templates, feedback, api token, automation]
 ---
 
-Agents configured with the **API** trigger run on demand when you call the OrionIQ API. Use it to start a run from a CI pipeline, an incident workflow, or any external system, then poll for the result.
+Agents configured with the **API** trigger run on demand when you call the OrionIQ API. Use it to start a run from a CI pipeline, an incident workflow, or any external system, then poll for the result. To run a Marketplace template or a custom agent once without saving an agent, see [Run an agent once](#run-an-agent-once).
 
 To get an agent's ID and a ready-to-copy request for each endpoint, open the agent's actions menu in the [Agents Hub](/docs/user-guide/orioniq/agents-hub/) and select **API References**. To look agents up with the API instead, use [List agents](#list-agents).
 
@@ -22,18 +22,18 @@ In the code blocks below:
 
 A request with a missing or invalid token returns `401`.
 
-The endpoints also accept a signed-in Logz.io user's session instead of an API token. A run or follow-up started with a session is recorded under that user. A read-only user's session can list agents and read results, feedback, and lessons, but gets `403` on everything that changes something: running an agent, sending a follow-up, enabling or disabling an agent, sending feedback, and setting a lesson's status. If the user's role can't be checked, those requests return `503`; try again later. API tokens are not affected. Poll a run with the same credential that started it, or it's reported as `canceled`.
+The endpoints also accept a signed-in Logz.io user's session instead of an API token. A run or follow-up started with a session is recorded under that user. A read-only user's session can list agents and read results, feedback, and lessons, but gets `403` on everything that changes something: running an agent (including [Run an agent once](#run-an-agent-once)), sending a follow-up, enabling or disabling an agent, sending feedback, and setting a lesson's status. If the user's role can't be checked, those requests return `503`; try again later. API tokens are not affected. Poll a run with the same credential that started it, or it's reported as `canceled`.
 
 :::note
-Requests may receive a `307 Temporary Redirect` to an equivalent path, as part of an ongoing backend migration. The redirect preserves the request method and body, so make sure your HTTP client follows redirects — `curl` needs `-L`; most other HTTP clients and libraries follow by default.
+Requests may receive a `307 Temporary Redirect` to an equivalent path, as part of an ongoing backend migration. The redirect preserves the request method and body, so make sure your HTTP client follows redirects. `curl` needs `-L`; most other HTTP clients and libraries follow by default.
 :::
 
 :::note
-If AI features are disabled for the account, [Run an agent](#run-an-agent) and [Send a follow-up](#send-a-follow-up) return `403`. A blocked (inactive) account, such as one whose trial expired, gets the same `403` with `errorCode: "ACCOUNT_INACTIVE"`, even if AI is turned on for it. Polling for a result, enabling or disabling an agent, and feedback stay available either way, so you can still retrieve a run you already started and turn an agent off. See [AI Settings](/docs/open360/settings/ai-settings/) for enabling AI on an account.
+If AI features are disabled for the account, [Run an agent](#run-an-agent), [Run an agent once](#run-an-agent-once), and [Send a follow-up](#send-a-follow-up) return `403`. A blocked (inactive) account, such as one whose trial expired, gets the same `403` with `errorCode: "ACCOUNT_INACTIVE"`, even if AI is turned on for it. Polling for a result, enabling or disabling an agent, and feedback stay available either way, so you can still retrieve a run you already started and turn an agent off. See [AI Settings](/docs/open360/settings/ai-settings/) for enabling AI on an account.
 :::
 
 :::note
-If the account has reached its configured AI usage cap, [Run an agent](#run-an-agent) and [Send a follow-up](#send-a-follow-up) return `429` (`errorCode: "CAP_EXCEEDED"`). See [OrionIQ Settings → Capping](/docs/user-guide/orioniq/settings/#capping) for usage and budget limits.
+If the account has reached its configured AI usage cap, [Run an agent](#run-an-agent), [Run an agent once](#run-an-agent-once), and [Send a follow-up](#send-a-follow-up) return `429` (`errorCode: "CAP_EXCEEDED"`). See [OrionIQ Settings → Capping](/docs/user-guide/orioniq/settings/#capping) for usage and budget limits.
 :::
 
 ## List agents
@@ -122,7 +122,7 @@ A request authenticated with a share token returns `401`.
 POST /v2/ai-agent/<<AGENT-ID>>
 ```
 
-Starts a new run and returns immediately with a session ID. The run itself is asynchronous — poll for the result with [Get run status](#get-run-status).
+Starts a new run and returns immediately with a session ID. The run itself is asynchronous, so poll for the result with [Get run status](#get-run-status).
 
 ### Sample request
 
@@ -215,6 +215,161 @@ Continues the same conversation. Allowed only after the previous turn reached a 
   "sessionId": "<session-id>"
 }
 ```
+
+## List Marketplace templates
+
+```
+POST /v1/orioniq-be/marketplace-templates/search
+```
+
+Returns the [Marketplace](/docs/user-guide/orioniq/marketplace/) templates you can pass to [Run an agent once](#run-an-agent-once), with the account's price for one run. Templates that analyze an alert, and templates your account can't see, are not listed.
+
+### Sample request
+
+```shell
+curl -X POST -L \
+  https://<<API-URL>>/v1/orioniq-be/marketplace-templates/search \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-TOKEN: <<API-TOKEN>>' \
+  -d '{
+    "pagination": {
+      "pageNumber": 1,
+      "pageSize": 50
+    }
+  }'
+```
+
+The body is optional. `pagination.pageSize` defaults to 50 and is capped at 50. There are no filters or sort yet: a `filter` or `sort` with a value returns `400`.
+
+### Response
+
+```json
+{
+  "total": 1,
+  "results": [
+    {
+      "id": "<template-id>",
+      "name": "<template-name>",
+      "description": "<template-description>",
+      "dataSources": ["logs"],
+      "requiredFields": ["agent.runbook"],
+      "pricePerRun": 2,
+      "currency": "USD"
+    }
+  ],
+  "pagination": {
+    "pageNumber": 1,
+    "pageSize": 50
+  }
+}
+```
+
+| Field | Description |
+|---|---|
+| `id` | The value to send as `agent.templateId`. |
+| `dataSources` | What a run reads: `logs`, `metrics`, or both. `null` when it can't be read right now. |
+| `requiredFields` | The [Run an agent once](#run-an-agent-once) fields a run of this template must send, such as `agent.runbook`. |
+| `pricePerRun` | The account's price for one run. `null` when the account has no price for it or it couldn't be read. |
+
+## Run an agent once
+
+```
+POST /v1/orioniq-be/agent-runs
+```
+
+Runs a Marketplace template, or a custom agent you describe in the request, once, without saving an agent. The endpoint answers `201` as soon as the run exists, with a `Location` header pointing to the run. Poll it with [Get an ad hoc run](#get-an-ad-hoc-run).
+
+### Sample request
+
+```shell
+curl -X POST -L \
+  https://<<API-URL>>/v1/orioniq-be/agent-runs \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-TOKEN: <<API-TOKEN>>' \
+  -d '{
+    "agent": {
+      "runbook": "Check the checkout service errors.",
+      "dataSources": ["logs"]
+    },
+    "context": {
+      "message": "Why did checkout fail in the last hour?",
+      "security": [
+        {
+          "requestedAccountId": 12345,
+          "type": "log"
+        }
+      ]
+    }
+  }'
+```
+
+To run a template instead, send `"agent": { "templateId": "<template-id>" }`, plus `runbook` if the template lists `agent.runbook` in `requiredFields`.
+
+| Field | Description |
+|---|---|
+| `agent.templateId` | A template `id` from [List Marketplace templates](#list-marketplace-templates). With it, `agent` takes only `runbook`. Without it, the run is a custom agent. |
+| `agent.runbook` | Optional. The steps the agent follows. |
+| `agent.guidelines` | Optional, custom agent only. Extra instructions for the agent. |
+| `agent.outputDetailLevel` | Optional, custom agent only. `summary` or `detailed`. |
+| `agent.dataSources` | Optional, custom agent only. `logs`, `metrics`, or both. |
+| `context.message` | The prompt for this run. |
+| `context.security` | The Logz.io accounts the run reads, at least one. Each entry takes a `requestedAccountId`, an optional `type` of `log` (the default) or `metric`, and an optional `filter` of `field` and `value`. An account you can't read is dropped, and a run with none left is rejected with `403`. |
+| `context.additionalContext` | Optional free-text context to pass to the agent. |
+| `context.timerange` | Optional `startTime` and `endTime`, each an ISO 8601 date-time with a time zone offset. The start can't be after the end. |
+
+`context.message`, `context.additionalContext`, `agent.runbook`, and `agent.guidelines` take up to 50,000 characters each, and `context.security` up to 50,000 characters as JSON. Any other field, or a value over a limit, returns `400` with `parameters.field` naming it. The run reads Logz.io data only, so it takes no `integrations`.
+
+Each run is billed at the price per run of its type. A custom agent is billed as a Custom agent. The free runs a Marketplace agent gets when you activate it don't apply to these runs. There is no idempotency key: a retried request starts, and bills, another run. After a timeout, look for the run in the [Invocations tab](/docs/user-guide/orioniq/agents-hub/#invocations-tab) of the Agents Hub before sending it again. A `500` means nothing was started or billed, so it is safe to retry.
+
+### Response
+
+```json
+{
+  "id": "<run-id>",
+  "status": "Running",
+  "createdAt": "2026-12-15T10:00:00Z",
+  "summary": null,
+  "reportUrl": null
+}
+```
+
+The response has the same shape as [Get an ad hoc run](#get-an-ad-hoc-run). A template that doesn't exist returns `404`, and a template that analyzes an alert returns `400`, since it runs only when its alert fires. When OrionIQ is temporarily shut down for maintenance, or the Marketplace is unavailable, the endpoint returns `503`.
+
+## Get an ad hoc run
+
+```
+GET /v1/orioniq-be/agent-runs/<run-id>
+```
+
+Returns a run started with [Run an agent once](#run-an-agent-once). Poll it until `status` is no longer `Running`.
+
+### Sample request
+
+```shell
+curl -X GET -L \
+  https://<<API-URL>>/v1/orioniq-be/agent-runs/<run-id> \
+  -H 'X-API-TOKEN: <<API-TOKEN>>'
+```
+
+### Response
+
+```json
+{
+  "id": "<run-id>",
+  "status": "Success",
+  "createdAt": "2026-12-15T10:00:00Z",
+  "summary": "<report-summary>",
+  "reportUrl": "<link-to-the-run-report>"
+}
+```
+
+| Field | Description |
+|---|---|
+| `status` | `Running` until the run ends, then `Success`, `Error`, `Stopped`, or `Incomplete`. A run that stops reporting progress reads `Incomplete`. |
+| `summary` | The report's summary, up to 500 characters. Set once the run finished and its report is ready, so the first read after `Success` can still have none. |
+| `reportUrl` | A link to the run's report in the Logz.io app. |
+
+An API token from an owner account can read runs of its sub-accounts. A user session can read runs of the sub-accounts the user is granted. Runs of saved agents are not returned here: a run ID you can't read, or one that belongs to a saved agent, returns `404`. Reading a run starts no AI work.
 
 ## Enable or disable an agent
 
