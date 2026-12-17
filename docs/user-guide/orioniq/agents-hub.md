@@ -18,6 +18,7 @@ The **Agents** tab displays a list of all agents in your account, with the numbe
 
 | Column | Description |
 |---|---|
+| Star (no header) | Click the star to add the agent to your favorites, or click it again to remove it. Favorites are yours alone and kept per account, so you can star only the agents of the account you are logged in to. |
 | **Name** | The agent name. Click to open the agent's details. |
 | **Type** | The agent type (for example, Custom). |
 | **Triggered By** | How the agent is triggered (Scheduled, API, Deployment, or Alert). |
@@ -70,6 +71,7 @@ Use the filters above the table to narrow the list. **Account**, **Agent Type**,
 | Filter | Description |
 |---|---|
 | **Account** | Show agents from specific accounts. The tab opens on every account you can search. The menu lists your logged-in account first, under **Select All**. Unticking the last account widens the filter back to every account. |
+| **Favorites** | A toggle. Show only the agents you starred. Agents tab only. |
 | **Agent Type** | Show agents of the selected types. |
 | **Triggered By** | Show agents using the selected triggers. |
 | **Agent Name** | Show the selected agents. |
@@ -162,12 +164,14 @@ The toolbar's **Agent definition** and **Agent invocations** links take you from
 
 Once a run finishes, the panel's footer asks **Did the agent get it right?** on every tab, with **Yes** and **No**. Your answer rates the run as a whole, not one tab's content, and the agent learns from it. You can't rate a run that's still in progress.
 
-* **Yes** saves the rating and folds the question into a small tab. Click the tab to open it again.
+* **Yes** saves the rating and opens a note: **Anything it should always check?** Tell the agent what it got right and click **Send**, or click **Skip** to keep just the rating.
 * **No** saves the rating and opens a note: **What was actually going on?** Write the correction and click **Send**, or click **Skip** to keep just the rating.
 
-A rating alone doesn't teach the agent anything, only a written note does. You can return to a rated run at any time to view or edit its note. Changing an answer to **Yes** clears the note. Read-only users can't rate a run, but they can still read a note someone left on it.
+To fold the question into a small tab, click the arrow on its right. Click the tab to open it again.
 
-Feedback helps improve AI performance over time and gives you a way to track agent reliability. A note that teaches the agent something becomes a lesson, applied to that agent's future runs — see [Learning](/docs/user-guide/orioniq/create-agent/#learning) in the agent's configuration for the on/off toggle and how lessons are billed.
+A rating alone doesn't teach the agent anything, only a written note does. You can return to a rated run at any time to view or edit its note. Changing an answer from **No** to **Yes** clears the note you left with **No**. Read-only users can't rate a run, but they can still read a note someone left on it.
+
+Feedback helps improve AI performance over time and gives you a way to track agent reliability. A note that teaches the agent something becomes a lesson, applied to that agent's future runs. See [Learning](/docs/user-guide/orioniq/create-agent/#learning) in the agent's configuration for the on/off toggle and how lessons are billed.
 
 You can monitor feedback scores and coverage across all your agents from the [Usage & Performance Dashboard](/docs/user-guide/orioniq/usage-performance/), and submit or read feedback programmatically with the [OrionIQ API](/docs/user-guide/orioniq/api/).
 
