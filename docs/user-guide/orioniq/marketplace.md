@@ -27,7 +27,7 @@ Each card shows two tags: **Data** (Logs, Metrics, or Multi agent for an agent t
 
 Use the search box at the start of the category row to find templates by name or description, or click a category to filter the list.
 
-The Marketplace groups its templates into an **Open 360** section and a **Cloud SIEM** section, by the workspace each template runs in. The section for the workspace you are in comes first.
+Each workspace has its own Marketplace: Open 360 lists the Open 360 templates and Cloud SIEM lists the Cloud SIEM templates, most popular first. A link to a template from the other workspace still opens its details, with a notice to switch workspace before you set it up.
 
 ## Available templates
 
@@ -84,7 +84,7 @@ Click **View details** on a template card to open a three-step dialog: **Review*
 
 Review shows what the agent does before you commit: when it runs, what it produces, what data it needs, and its price per run. If the price can't be loaded, Review says so, and you can activate once it loads.
 
-Most templates, in both the Open 360 and Cloud SIEM sections, also have a short product video. Its thumbnail sits at the top of the price column: click it (**Play preview**) to watch the video in place of the details, then click **Back to details** to return, or **Open in its own window** to show it over the whole dialog. In a narrow window, where the price column is hidden, click **Preview** beside the agent's name instead.
+Most templates, in Open 360 and in Cloud SIEM, also have a short product video. Its thumbnail sits at the top of the price column: click it (**Play preview**) to watch the video in place of the details, then click **Back to details** to return, or **Open in its own window** to show it over the whole dialog. In a narrow window, where the price column is hidden, click **Preview** beside the agent's name instead.
 
 Click **Set up agent** to continue.
 

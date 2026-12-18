@@ -108,7 +108,7 @@ An invocation ends in one of the following outcomes:
 | **Failed** | The run ended in an error. |
 | **Running** | The run is still in progress. |
 | **Stopped** | You stopped the run before it finished. |
-| **Incomplete** | The run couldn't finish — it timed out, ran out of context, or hit an internal error. The reason is shown with the output. |
+| **Incomplete** | The run couldn't finish: it timed out, ran out of context, reached its step limit, or hit an internal error. The reason is shown with the output. |
 
 ![Invocations tab showing agent run history](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-invocations.png)
 
@@ -117,6 +117,8 @@ The **Score Last Run** column shows **Yes** with a green check or **No** with a 
 ### Invocations of a deleted agent
 
 A deleted agent's invocations stay in the table, with their text muted. Hovering the agent's name shows **Agent deleted -** followed by the agent's name. These rows have no **Re-invoke**, and in the **Agent Invocation Details** panel **Re-invoke** and **Agent definition** are disabled with the same reason.
+
+An agent activated from the Marketplace doesn't run when its template is no longer available. The invocation fails with a message asking you to install the agent again from the Marketplace, and it has no **Re-invoke**, **Ask about this run**, or feedback question.
 
 ### Stop a running invocation
 
