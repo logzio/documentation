@@ -1,12 +1,12 @@
 ---
 sidebar_position: 8
 title: Logz.io MCP Server
-description: Use Logz.io MCP to quickly and easily query your logs, metrics, dashboards, and alerts, manage Cloud SIEM security rules, and run OrionIQ AI agents.
+description: Use Logz.io MCP to quickly and easily query your logs, metrics, dashboards, and alerts, manage notification endpoints and Cloud SIEM security rules, and run OrionIQ AI agents.
 image: https://dytvr9ot2sszz.cloudfront.net/logz-docs/social-assets/docs-social.jpg
-keywords: [logz.io, mcp, model context protocol, llm tools, observability, logs, metrics, prometheus, promql, dashboards, opensearch dashboards, alerts, elasticsearch, siem, security rules, security events, ai agents, orioniq, root cause analysis, integrations]
+keywords: [logz.io, mcp, model context protocol, llm tools, observability, logs, metrics, prometheus, promql, dashboards, opensearch dashboards, alerts, notification endpoints, elasticsearch, siem, security rules, security events, ai agents, orioniq, root cause analysis, integrations]
 ---
 
-The Logz.io Public API MCP (Model Context Protocol) server allows LLM clients (Claude, Cursor, ChatGPT, etc.) to access observability data - logs, metrics, dashboards, and alerts, to manage Cloud SIEM security rules, and to run OrionIQ AI agents, in a standardized way. With MCP, AI agents can fetch context and trigger actions without custom integrations.
+The Logz.io Public API MCP (Model Context Protocol) server allows LLM clients (Claude, Cursor, ChatGPT, etc.) to access observability data - logs, metrics, dashboards, and alerts, to manage notification endpoints and Cloud SIEM security rules, and to run OrionIQ AI agents, in a standardized way. With MCP, AI agents can fetch context and trigger actions without custom integrations.
 
 ### Prerequisites
 
@@ -87,7 +87,7 @@ The MCP server exposes tools grouped by domain. Each tool follows the MCP reques
 Each tool also has a display title, such as **Search Logs**, that clients show in their UI, and hints that tell the client what the tool does to your data:
 
 * **Read-only:** tools that only read your data. Most clients run them without asking you first.
-* **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard`, `create_dashboard_folder`, `create_security_rule`, `update_security_rule`, `enable_security_rule` and `disable_security_rule`. Of these, `update_alert`, `update_dashboard` and `update_security_rule` replace the whole alert, dashboard or rule, and `disable_alert` and `disable_security_rule` stop notifications, so they are marked destructive.
+* **Changes data:** `create_alert`, `update_alert`, `enable_alert`, `disable_alert`, `create_dashboard`, `update_dashboard`, `move_dashboard`, `create_dashboard_folder`, `create_notification_endpoint`, `update_notification_endpoint`, `create_security_rule`, `update_security_rule`, `enable_security_rule` and `disable_security_rule`. Of these, `update_alert`, `update_dashboard` and `update_security_rule` replace the whole alert, dashboard or rule, `update_notification_endpoint` overwrites settings such as a webhook URL or an API key, and `disable_alert` and `disable_security_rule` stop notifications, so they are marked destructive.
 * **Billed:** `invoke_ai_agent` and `send_ai_agent_followup` start an agent run that counts against the account's AI usage. They are not marked read-only, so clients treat them like tools that change data.
 
 Most clients ask you to confirm before they run a tool that changes data or is billed.
@@ -203,10 +203,39 @@ Tools for [alerts](/docs/open360/alerts/intro-alerts/) and insights. The alert t
 | `get_alert_schema_example` | Retrieve an example alert for `create_alert`, one log alert and one metric alert, with notes on the allowed values. Replace their placeholder account ID with your own. | None |  |
 | `get_insights` | Get insights matching criteria. Covers the last 15 minutes by default. Needs Insights permissions. | `startDate` (int, optional, UNIX milliseconds), `endDate` (int, optional, UNIX milliseconds), `from` (int, optional), `size` (int, optional, 1–100), `insightTypes` (array, optional, such as `PUBLIC_CI` or `LOGCEPTION`), `tagNames` (array, optional), `logTypes` (array, optional), `onlyNew` (boolean, optional, only insights that first occurred in the time range), `sortBy` (`FIRST_OCCURRENCE`, `LAST_OCCURRENCE` or `COUNT`, optional), `asc` (boolean, optional), `search` (string, optional, part of the insight title) | [Link](https://api-docs.logz.io/docs/logz/get-public-insights) |
 
-Severities are `INFO`, `LOW`, `MEDIUM`, `HIGH` and `SEVERE`.
+Severities are `INFO`, `LOW`, `MEDIUM`, `HIGH` and `SEVERE`. An alert sends notifications to the endpoints in `recipients.notificationEndpointIds`: use `get_all_notification_endpoints` to find their IDs, or `create_notification_endpoint` to add one (see [Notification endpoints](#notification-endpoints)).
 
 :::note
 Any API token can read alerts, including read-only tokens, and so can any signed-in user. Creating, updating, enabling and disabling alerts needs a token that can manage alerts, or a signed-in user who can. An alert changed by a signed-in user shows that user in its audit fields. These tools change your account's alerts, so your AI assistant can ask you to confirm before it runs one. The MCP server can't delete alerts: delete them in Logz.io.
+:::
+
+### Notification endpoints
+
+Tools for the account's [notification endpoints](/docs/user-guide/integrations/notification-endpoints/endpoints), where alerts send their notifications. Endpoint types: `slack`, `custom`, `pager-duty`, `big-panda`, `data-dog`, `victorops`, `ops-genie`, `service-now`, `microsoft-teams` and `microsoft-teams-workflow`.
+
+| Tool | Description | Parameters | API Link |
+| ---- | ----------- | ---------- | ---------- |
+| `get_all_notification_endpoints` | List the account's notification endpoints: the ID, title, type and description of each. Alerts take these IDs in `recipients.notificationEndpointIds`. | None | [Link](https://api-docs.logz.io/docs/logz/get-all-endpoints) |
+| `get_notification_endpoint_by_id` | Retrieve one endpoint and its settings. Secrets are returned as `********`: API keys, service keys, passwords, and a Slack or Microsoft Teams webhook URL past its host (for example, `https://hooks.slack.com/********`). A custom webhook is returned as it is stored. | `id` (int, required) | [Link](https://api-docs.logz.io/docs/logz/get-endpoint-by-id) |
+| `create_notification_endpoint` | Create an endpoint. Pass the type and the settings it takes. Returns the new endpoint ID. | `type` (string, required), `title` (string, required, unique in the account), `description` (string, optional), and the settings of the type, below | [Link](https://api-docs.logz.io/docs/logz/create-slack) |
+| `update_notification_endpoint` | Change an endpoint's title, description or settings. Pass only what changes: the endpoint keeps its type and every other setting, secrets included. A secret passed back as `********` is kept too. | `id` (int, required), `title` (string, optional), `description` (string, optional), and the settings of the endpoint's type, below | [Link](https://api-docs.logz.io/docs/logz/update-slack) |
+
+Settings of each type:
+
+| Type | Settings |
+| ---- | -------- |
+| `slack`, `microsoft-teams`, `microsoft-teams-workflow` | `url` (the incoming webhook URL) |
+| `custom` | `url`, `method` (`GET`, `POST` or `PUT`), `headers` (optional, comma-separated `key=value` pairs), `bodyTemplate` (optional, JSON object) |
+| `pager-duty` | `serviceKey` |
+| `big-panda` | `apiToken`, `appKey` |
+| `data-dog`, `ops-genie` | `apiKey` |
+| `victorops` | `routingKey`, `messageType`, `serviceApiKey` |
+| `service-now` | `username`, `password`, `url` (the instance URL) |
+
+`create_notification_endpoint` needs every setting of the type except the optional ones. Both tools refuse a setting the type doesn't take. OrionIQ Agent endpoints are listed and can be read (their URL and the account IDs they cover), but they can't be created or changed through the MCP server.
+
+:::note
+Any API token can list and read notification endpoints, including read-only tokens, and so can any signed-in user. Creating and updating endpoints needs a token that can manage notification endpoints, or a signed-in user who can. The MCP server can't delete notification endpoints: delete them in Logz.io.
 :::
 
 ### Cloud SIEM security rules
