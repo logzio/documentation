@@ -1225,3 +1225,11 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Pattern: `git fetch origin <branch>` then `git checkout FETCH_HEAD` is only safe right after that fetch. A plain `git fetch origin` rewrites `FETCH_HEAD` to another branch, and `oiq-resources` then showed a months-old tree. Check out `origin/<default>` or the commit hash.
 * PR #991 had no unresolved comments and no new reviews, and is level with `master`. Commits go to its existing branch `claude/gracious-thompson-wgh1am`. ralongit is already assigned.
 * Slack: posted a new message in #orion-iq-team (`C09UU6NMV1T`, ts `1797574535.939159`) with the PR, mentioning ralongit, amir-noyman, Gavriel-M, galangel, RoyiSitbon, kevkle, yotamloe. The preview was rebuilding, so the message gives the stable preview address and says so. There is still no Slack edit tool.
+
+### 2026-12-19
+
+* No doc changes this run. Nothing in the window changed a public route, a schema, a template or a released surface.
+* Not documented: `Artemis` #1538 (galangel, oiq-project#1108, `orioniq-be`): a v1 Alert AI Analysis run gets its report again, laid out from its conclusion because `/render-page` can't read the legacy session. A restore of existing behavior on an internal route. #1523 (Gavriel-M) is a contributor note. The design-system commits (#1527 to #1533) and the 0.51.1 / 5.0.1 release carry no OrionIQ copy change; `orioniq-surfaces` stays at 13.10.0.
+* Watch, still not documented: `gaia-hermes-ws` #17823 (Gavriel-M, ORIONIQ-1032) mounts the Home runtime surface on `/home`, and the runtime pin #17828 now carries a `home` entry. Both 2026-12-18 conditions are met, but the route sits behind the `app360-home-dashboard` rollout flag, so customers can't reach it yet. #17813, #17817, #17818, #17824, #17840 (Gavriel-M) build the same Home page. Document Home when that flag is on for customers, and check with Gavriel-M whether it belongs in the OrionIQ section at all.
+* `OIQ-AI-service`, `oiq-resources`: no commits in the window.
+* PR #991 had no unresolved comments and no new reviews (ralongit approved 2026-11-18). Merged `master` (#1000, MCP docs) into its branch. No Slack post: the PR scope did not change.
