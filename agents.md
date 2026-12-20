@@ -1233,3 +1233,10 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Watch, still not documented: `gaia-hermes-ws` #17823 (Gavriel-M, ORIONIQ-1032) mounts the Home runtime surface on `/home`, and the runtime pin #17828 now carries a `home` entry. Both 2026-12-18 conditions are met, but the route sits behind the `app360-home-dashboard` rollout flag, so customers can't reach it yet. #17813, #17817, #17818, #17824, #17840 (Gavriel-M) build the same Home page. Document Home when that flag is on for customers, and check with Gavriel-M whether it belongs in the OrionIQ section at all.
 * `OIQ-AI-service`, `oiq-resources`: no commits in the window.
 * PR #991 had no unresolved comments and no new reviews (ralongit approved 2026-11-18). Merged `master` (#1000, MCP docs) into its branch. No Slack post: the PR scope did not change.
+
+### 2026-12-20
+
+* No doc changes this run. Every commit in the window builds Home or the chat contract, and nothing reached Open 360 (no `gaia-hermes-ws` commits, so `orioniq-surfaces` stays at 13.10.0).
+* Not documented: `Artemis` #1525, #1526, #1535, #1536 (Gavriel-M, oiq-project#1101, #1102, #1105, #1104): Home feed, setup empty state, AI states, composer with slash commands, sources and recents. Still behind `app360-home-dashboard`, per the 2026-12-19 watch. #1524 (Gavriel-M, oiq-project#1100, `orioniq-be`): PUT `/user/preferences` takes `starAgentIds` and `unstarAgentIds`. A session route, not in `api.md`, and the Agents Hub **Favorites** behavior is unchanged. #1520 (Gavriel-M, oiq-project#1087): chat contract 1.7 (`mode`, open-session request, optional `askAboutRun`). Host plumbing; chat has no page. #1540, #1545: version packages (`orioniq-surfaces` 13.11.0 and up, not yet pinned by Open 360).
+* `OIQ-AI-service`, `gaia-hermes-ws`, `oiq-resources`: no commits in the window.
+* PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: the PR scope did not change.
