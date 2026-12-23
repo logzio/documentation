@@ -148,7 +148,7 @@ curl -X POST -L \
 | `context.message` | The prompt for this run. |
 | `context.additionalContext` | Optional free-text context to pass to the agent. |
 | `context.timerange` | Optional `startTime` and `endTime` bounding the data the agent analyzes. |
-| `context.security` | The accounts the run reads. Each entry takes a `requestedAccountId`, a `type` of `log` or `metric`, and an optional `filter` of `field` and `value`. Always send at least one entry. Without it, the run falls back to the accounts saved on the agent, and a Scheduled agent, or one with none saved, fails with `422`. An account you can't read is dropped, and a run with none left is rejected with `403`. |
+| `context.security` | The accounts the run reads. Each entry takes a `requestedAccountId`, a `type` of `log` or `metric`, and an optional `filter` of `field` and `value`. Always send at least one entry. Without it, the run falls back to the accounts saved on the agent, and a Scheduled agent, or one with none saved, fails with `422`. If any entry names a Logz.io account you can't access, the request returns `403` and no run starts. |
 | `integrations` | Optional list of integration connections the run may use. |
 
 Fields you send override the matching fields in the agent's saved **Payload (JSON)**.
@@ -161,6 +161,8 @@ Fields you send override the matching fields in the agent's saved **Payload (JSO
   "sessionId": "<session-id>"
 }
 ```
+
+If `context.security` names Logz.io accounts you can't access, the `403` response lists all of them in `parameters.unauthorizedAccountIds`. Remove them and send the request again. This check covers only the accounts in your request, not the ones saved on the agent.
 
 An agent that doesn't exist, or that your account can't access, returns `404`. A disabled agent also returns `404`, unless its trigger type is Alert. When OrionIQ is temporarily shut down for maintenance, the endpoint returns `503`.
 
@@ -207,7 +209,7 @@ curl -X GET -L \
 POST /v2/ai-agent/<<AGENT-ID>>/<session-id>
 ```
 
-Continues the same conversation. Allowed only after the previous turn reached a terminal status. The request body takes the same `context` object as [Run an agent](#run-an-agent), and the response returns the same session ID, which you poll with [Get run status](#get-run-status).
+Continues the same conversation. Allowed only after the previous turn reached a terminal status. The request body takes the same `context` object as [Run an agent](#run-an-agent), with the same `403` for accounts you can't access, and the response returns the same session ID, which you poll with [Get run status](#get-run-status).
 
 ```json
 {
