@@ -1266,3 +1266,12 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Not documented: `Artemis` #1602, #1608 (Gavriel-M): Home, still behind `app360-home-dashboard`. #1587, #1611, #1583, #1450, #1451 (amir-noyman): caching and design system. `OIQ-AI-service` #1031, #1033 (yotamloe): internal config and CI. `gaia-hermes-ws` #17884, #17885, #17886, #17889, #17890: gateway, toolbox and deployment internals, no OrionIQ surface. `oiq-resources`: no commits in the window.
 * PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: the PR scope did not change. No new assignees: no commit in the window produced a doc change.
 * Pattern: to tell whether an `Artemis` UI change is released, look for its changeset in the open "chore: version packages" PR. If it is listed there, it is not out yet.
+
+### 2026-12-25
+
+* No doc changes this run. Open 360 still pins `orioniq-surfaces` 13.13.0, and the version PR `Artemis` #1555 (14.0.0) is still open, so the 2026-12-24 watch items stay as they are.
+* Watch, added to the 14.0.0 list:
+  * `Artemis` #1579 (amir-noyman, oiq-project#1210), `marketplace.md`: in the dialog of **Alert AI Analysis** and **Rule AI Analysis**, **Go to alerts** (**Go to rules** in Cloud SIEM) moves from the **Runs on your alerts** notice to a footer button beside **Close**. Rewrite the "are the exception" paragraph under Activate an agent template. The implementation team button leaves the dialog and sits beside **Build an Agent** in the search row as **Connect with our implementation team**. Source: `ReviewFooter.tsx`, `AlertsTriggerNotice.tsx`, `Marketplace.tsx`.
+* Not documented: `Artemis` #1616, #1154 (amir-noyman): banner button and table corner styling, also in 14.0.0. #1607, #1622: CI and vendor. The other `orioniq-be` commits add no OrionIQ feature and no route that belongs in `api.md`. `OIQ-AI-service` #1025, #1035, #1036: internal services only. `gaia-hermes-ws`: general platform, gateway and MCP server work, outside OrionIQ. `oiq-resources`: no commits in the window.
+* PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: no doc page changed. No new assignees: no commit in the window produced a doc change.
+* Pattern: this repo is public. Keep internal, security and unannounced work out of `agents.md`, commit messages and the PR description. Say only that it was reviewed and is not an OrionIQ docs change.
