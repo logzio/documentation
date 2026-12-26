@@ -1275,3 +1275,10 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Not documented: `Artemis` #1616, #1154 (amir-noyman): banner button and table corner styling, also in 14.0.0. #1607, #1622: CI and vendor. The other `orioniq-be` commits add no OrionIQ feature and no route that belongs in `api.md`. `OIQ-AI-service` #1025, #1035, #1036: internal services only. `gaia-hermes-ws`: general platform, gateway and MCP server work, outside OrionIQ. `oiq-resources`: no commits in the window.
 * PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: no doc page changed. No new assignees: no commit in the window produced a doc change.
 * Pattern: this repo is public. Keep internal, security and unannounced work out of `agents.md`, commit messages and the PR description. Say only that it was reviewed and is not an OrionIQ docs change.
+
+### 2026-12-26
+
+* No doc changes this run. The version PR `Artemis` #1555 merged, so `orioniq-surfaces` 14.0.0 is released, and #1641 followed it. Open 360 still pins 13.13.0: `gaia-hermes-ws` #17916 moves the pin to 14.1.0 and is still open.
+* Watch: when `gaia-hermes-ws` #17916 (or a later pin) merges, document the 2026-12-24 and 2026-12-25 watch items (`Artemis` #1577, #1468, #1579) in `agents-hub.md` and `marketplace.md`.
+* Not documented: `Artemis` #1603 (Gavriel-M): Home feed styling, Home is not reachable yet. #1629, #1638 (Gavriel-M): host contract 1.8 and 1.9, host plumbing. #1633, #1637 (Gavriel-M): design system, drawer resize fix and a screen reader label. The other `Artemis` and `gaia-hermes-ws` commits are general platform work, not an OrionIQ docs change. `OIQ-AI-service`, `oiq-resources`: no commits in the window.
+* PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: no doc page changed. No new assignees: no commit in the window produced a doc change.
