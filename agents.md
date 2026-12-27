@@ -1282,3 +1282,9 @@ Existing PR #975 had no unresolved reviewer comments. Merged `master` into its b
 * Watch: when `gaia-hermes-ws` #17916 (or a later pin) merges, document the 2026-12-24 and 2026-12-25 watch items (`Artemis` #1577, #1468, #1579) in `agents-hub.md` and `marketplace.md`.
 * Not documented: `Artemis` #1603 (Gavriel-M): Home feed styling, Home is not reachable yet. #1629, #1638 (Gavriel-M): host contract 1.8 and 1.9, host plumbing. #1633, #1637 (Gavriel-M): design system, drawer resize fix and a screen reader label. The other `Artemis` and `gaia-hermes-ws` commits are general platform work, not an OrionIQ docs change. `OIQ-AI-service`, `oiq-resources`: no commits in the window.
 * PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post: no doc page changed. No new assignees: no commit in the window produced a doc change.
+
+### 2026-12-27
+
+* `Artemis`, `OIQ-AI-service`, `gaia-hermes-ws`, `oiq-resources`: no commits since the 2026-12-26 run. No doc changes.
+* Watch: Open 360 still pins `orioniq-surfaces` 13.13.0, and `gaia-hermes-ws` #17916 (14.1.0) is still open. The 2026-12-26 watch item stays as it is.
+* PR #991 had no unresolved comments and no new reviews, and is level with `master`. No Slack post and no new assignees.
