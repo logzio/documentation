@@ -203,6 +203,8 @@ curl -X GET -L \
 
 `totalSteps` reports how many steps the agent has produced so far.
 
+A run, or a follow-up turn, can take up to 60 minutes. OrionIQ ends a longer one early: its status is `done`, `message` holds the last output the agent produced, and the [Agents Hub](/docs/user-guide/orioniq/agents-hub/) shows it as **Incomplete**.
+
 ## Send a follow-up
 
 ```
@@ -242,7 +244,7 @@ A disabled agent does not start new runs, whatever its trigger configuration.
 POST /v2/ai-agent/<<AGENT-ID>>/feedback
 ```
 
-Rates one or more runs. Feedback appears in the [Usage & Performance Dashboard](/docs/user-guide/orioniq/usage-performance/).
+Rates one or more runs. Send one feedback object or an array of up to 100. A larger array returns `400`, and nothing is saved. Feedback appears in the [Usage & Performance Dashboard](/docs/user-guide/orioniq/usage-performance/).
 
 ### Sample request
 
@@ -268,7 +270,7 @@ curl -X POST -L \
 | `score` | A number, or a boolean that is converted to `100` for `true` and `0` for `false`. |
 | `comment` | Optional free-text note. Omitting it leaves an existing comment unchanged. |
 
-A run holds one feedback record, so submitting again for the same session updates it.
+A run holds one feedback record, so submitting again for the same session updates it. If one array rates the same session more than once, the later values win.
 
 ### Response
 
@@ -285,6 +287,16 @@ A run holds one feedback record, so submitting again for the same session update
     "comment": "Correctly identified the failing dependency."
   }
 ]
+```
+
+The response has one entry per item you sent, in the same order. An item that can't be saved gets an error entry in its place, and the other items are still saved:
+
+```json
+{
+  "error": "Conversation not found",
+  "sessionId": "<session-id>",
+  "agentId": "<agent-id>"
+}
 ```
 
 ## Get feedback
