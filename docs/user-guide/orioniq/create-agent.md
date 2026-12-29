@@ -115,6 +115,14 @@ Configure where agent results are sent after each invocation. You can select fro
 - **Email addresses** of team members.
 - **Pre-configured notification endpoints** such as Slack channels, Microsoft Teams webhooks, or custom API endpoints.
 
+By default, recipients get the agent's full answer. To send only the first part of a long answer, tell the agent in its **Guidelines** to write this line after that part, with a blank line before it:
+
+```markdown
+[//]: # (more)
+```
+
+Recipients then get the text above the line and an **Open this run** link, and the invocation keeps the full answer. This works for Markdown answers only. It doesn't apply to agents with a **Structured output** schema or to AI Agent Analysis on alerts and Cloud SIEM rules.
+
 ### Learning
 
 Agents can learn from the feedback you leave on their invocations (see [Provide feedback](/docs/user-guide/orioniq/agents-hub/#provide-feedback)) — a written note that teaches the agent something becomes a lesson, applied to its future runs. Lessons are advisory: they never override the agent's runbook or your account instructions.
