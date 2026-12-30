@@ -18,18 +18,18 @@ The **Agents** tab displays a list of all agents in your account, with the numbe
 
 | Column | Description |
 |---|---|
-| Star (no header) | Click the star to add the agent to your favorites, or click it again to remove it. Favorites are yours alone and kept per account, so you can star only the agents of the account you are logged in to. |
 | **Name** | The agent name. Click to open the agent's details. |
+| **Favorites** | Click the star to add the agent to your favorites, or click it again to remove it. Favorites are yours alone and kept per account, so you can star only the agents of the account you are logged in to. |
 | **Type** | The agent type (for example, Custom). |
 | **Triggered By** | How the agent is triggered (Scheduled, API, Deployment, or Alert). |
 | **Created By** | The user who created the agent. Agents provisioned by the platform, such as alert root cause analysis agents, are attributed to Logz.io. |
 | **Activation** | Toggle to enable or disable the agent. A Marketplace agent whose free trial is over is marked **Trial ended**. For an alert's AI Analysis agent, the toggle also turns AI Agent Analysis on or off in the alert itself, so you need permission to edit the alert. A Cloud SIEM rule's agent is switched from the rule and shows **Managed from the alert definition**. If the change can't be saved, a message says why and offers **Try again**. |
-| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a **Free** tag with the number left beside it: an hourglass for a free trial, or a gift for runs granted to your account. Hover the tag to see what the number means. A trial's tooltip also says the agent turns off once its free runs are used. Once they are used, the cell shows a **Billed** tag. Hover the column header for a summary of each state. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
 | **Created At** | The date and time the agent was created. |
 | **Updated At** | The date and time the agent was last modified. A run on its own doesn't change this. |
 | **Updated By** | The user who last modified the agent. Empty when no edit has been recorded. |
+| **Free/Billed** | Whether the agent's runs are billed. While the agent has free runs left, the cell shows a **Free** tag with the number left beside it: an hourglass for a free trial, or a gift for runs granted to your account. Hover the tag to see what the number means. A trial's tooltip also says the agent turns off once its free runs are used. Once they are used, the cell shows a **Billed** tag. Hover the column header for a summary of each state. For prices, see the [Marketplace](/docs/user-guide/orioniq/marketplace/). |
 | **Last Run** | The date and time of the agent's most recent invocation. |
-| **Daily Cap** | Per-agent daily invocation limit, configured in each agent's settings. |
+| **Daily Cap** | Per-agent daily invocation limit, configured in each agent's settings. Hidden by default. Turn it on in **Choose columns**. |
 | **Actions** | The agent's **Triggers** menu and its actions menu. |
 
 If the agent list can't be loaded, the table shows **Couldn't load the agents.** and a **Retry** button instead of an empty list.

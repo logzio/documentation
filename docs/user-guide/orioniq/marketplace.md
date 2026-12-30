@@ -23,9 +23,11 @@ Agent templates are organized into the following categories:
 | **Alerting** | Agents that filter and prioritize alerts to surface high-confidence, high-impact events. |
 | **Performance** | Agents that identify early degradation patterns in latency, error rates, and throughput. |
 
-Each card shows two tags: **Data** (Logs, Metrics, or Multi agent for an agent that reads both) and **Trigger** (Scheduled, On demand, or Per alert). A card whose template sets neither shows no tags. The Review step shows the same tags. Cloud SIEM has no Logz.io metrics, so there an agent that reads logs and metrics is tagged Logs.
+Each card shows the template's name and a short description. Click the card or **View details** to see the rest.
 
-Use the search box at the start of the category row to find templates by name or description, or click a category to filter the list.
+In Open 360, **Incident Triage** is highlighted above the list as **Recommended for you**, and **Alert AI Analysis** has a **Top trending** tag.
+
+Use the search box to find templates by name or description. To filter the list, click one or more categories in the row under the search box, or **All** to clear them.
 
 Each workspace has its own Marketplace: Open 360 lists the Open 360 templates and Cloud SIEM lists the Cloud SIEM templates, most popular first. A link to a template from the other workspace still opens its details, with a notice to switch workspace before you set it up.
 
@@ -78,11 +80,13 @@ It then checks live telemetry and reports the incident as resolved, contained, a
 
 Click **View details** on a template card to open a three-step dialog: **Review**, **Set up**, and **Done**. The agent is created switched on when you finish **Set up**.
 
-**Alert AI Analysis** and **Rule AI Analysis** are the exception. You turn them on from an alert or a security rule, not from the Marketplace, so their dialog shows Review only, with a **Close** button. A **Runs on your alerts** notice links to your alerts with **Go to alerts**, or to your rules with **Go to rules** in Cloud SIEM. See [AI Agent Analysis](/docs/open360/observability/ai-agent-analysis/).
+**Alert AI Analysis** and **Rule AI Analysis** are the exception. You turn them on from an alert or a security rule, not from the Marketplace, so their dialog shows Review only, with a **Runs on your alerts** notice. Click **Go to alerts**, or **Go to rules** in Cloud SIEM, to open the page where you turn the agent on in a new tab. See [AI Agent Analysis](/docs/open360/observability/ai-agent-analysis/).
 
 ### Review
 
 Review shows what the agent does before you commit: when it runs, what it produces, what data it needs, and its price per run. If the price can't be loaded, Review says so, and you can activate once it loads.
+
+Two tags sum up the template: **Data** (Logs, Metrics, or Multi agent for an agent that reads both) and **Trigger** (Scheduled, On demand, or Per alert). A template that sets neither shows no tags. Cloud SIEM has no Logz.io metrics, so there an agent that reads logs and metrics is tagged Logs.
 
 Most templates, in Open 360 and in Cloud SIEM, also have a short product video. Its thumbnail sits at the top of the price column: click it (**Play preview**) to watch the video in place of the details, then click **Back to details** to return, or **Open in its own window** to show it over the whole dialog. In a narrow window, where the price column is hidden, click **Preview** beside the agent's name instead.
 
@@ -141,12 +145,16 @@ You can activate a template more than once. Once agents exist for a template, it
 
 ## Free trial
 
-Every agent you activate from the Marketplace starts with a free trial. The template card, the Review and Set up steps, and the Done step all show how many free runs the agent has.
+Every agent you activate from the Marketplace starts with a free trial. The Review, Set up, and Done steps all show how many free runs the agent has.
 
 If you choose **Turn off**, the agent switches off when the free runs are used and nothing is charged. In the [Agents Hub](/docs/user-guide/orioniq/agents-hub/), the **Free/Billed** column shows the free runs left, and an agent whose trial is over is marked **Trial ended**. Nothing runs or is charged until you turn it back on, and turning it on again asks you to confirm that each run is billed. The confirmation names no amount and links to the agent's pricing in the Marketplace.
 
-Template cards and the Review step show your account's own price per run. If the price can't be loaded, the price is left out and the free trial is still offered.
+The Review step shows your account's own price per run. If the price can't be loaded, the price is left out and the free trial is still offered.
 
 If you can see pricing, Set up and the agent form also offer the after-free-runs choice, and **Keep running** is selected by default. The agent then keeps running, billed per run, once the trial ends. Select **Turn off** to stop it instead. The choice is offered only for agents activated from the Marketplace, not for custom agents.
 
-To build a custom agent from scratch, click **Build an Agent** in the top right corner.
+## Build your own agent or get help
+
+To build a custom agent from scratch, click **Build an Agent** beside the search box. See [Create an agent](/docs/user-guide/orioniq/create-agent/).
+
+For help with your setup, click **Connect with our implementation team** next to it, then **Contact team**. Someone from the team will get back to you.
