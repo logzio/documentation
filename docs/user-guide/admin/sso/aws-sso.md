@@ -45,15 +45,21 @@ Next, in **Application metadata**, click on the link located underneath the brow
 
 ![Set entity ID](https://dytvr9ot2sszz.cloudfront.net/logz-docs/sso-providers/aws/new-saml-screen.png)
 
-Click on the **Attribute mappings** tab. 
+Click on the **Attribute mappings** tab, and set the following mappings:
 
-Add a new attribute called **email** and the variable `${user:email}`.
+| User attribute in the application | Maps to this string value or user attribute in AWS SSO | Format |
+|---|---|---|
+| `Subject` | `${user:email}` | emailAddress |
+| `email` | `${user:email}` | unspecified |
+| `groups` (only needed to configure groups) | `${user:groups}` | unspecified |
 
-To configure groups you'll need to add another attribute mapping called **groups** and the variable `${user:groups}`.
+`Subject` is already listed and can't be removed. Add `email` and `groups` as new attribute mappings.
+
+:::caution Important
+The `Subject` value must be unique for each user, because Logz.io uses it to identify the user who is logging in. Don't enter a fixed value, such as `Logz.io`.
+:::
 
 [Read more about attribute mapping for AWS](https://docs.aws.amazon.com/singlesignon/latest/userguide/attributemappingsconcept.html). 
-
-![Adding attributes](https://dytvr9ot2sszz.cloudfront.net/logz-docs/sso-providers/aws/adding-attribute-aws.png)
 
 Click on **Save changes** to create your app.
 
