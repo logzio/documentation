@@ -34,7 +34,7 @@ The **Agents** tab displays a list of all agents in your account, with the numbe
 
 If the agent list can't be loaded, the table shows **Couldn't load the agents.** and a **Retry** button instead of an empty list.
 
-When an account is deactivated, its agents are switched off. For a main account, the agents of its sub-accounts and security accounts are switched off too. Reactivating the account leaves them off, so turn each one back on with its **Activation** toggle.
+When an account is deactivated, its agents are switched off and its runs in progress are stopped and not billed. For a main account, the same applies to its sub-accounts and security accounts. When the account is active again, the agents that the deactivation switched off come back on. Agents that were already off, that you turned off in the meantime, or whose free trial is over stay off. Stopped runs don't resume.
 
 **Created At**, **Updated At**, and **Last Run** show relative time, such as **2h ago** or **Yesterday**. Hover a date to see the exact date and time.
 
@@ -107,7 +107,7 @@ An invocation ends in one of the following outcomes:
 | **Success** | The run completed and produced a result. |
 | **Failed** | The run ended in an error. |
 | **Running** | The run is still in progress. |
-| **Stopped** | You stopped the run before it finished. |
+| **Stopped** | The run was stopped before it finished, by you or because the account was deactivated. |
 | **Incomplete** | The run couldn't finish: it timed out, ran out of context, reached its step limit, or hit an internal error. The reason is shown with the output. |
 
 ![Invocations tab showing agent run history](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-invocations.png)
