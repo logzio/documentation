@@ -8,7 +8,9 @@ keywords: [OrionIQ, AI agents, observability, log analysis, automation, PII dete
 
 OrionIQ is Logz.io's AI-powered agent platform that lets you build, configure, and run agents to automatically analyze your observability data. Agents can investigate logs, detect patterns such as PII or suspicious activity, and generate automated analysis reports.
 
-You can access OrionIQ from the left navigation menu. The OrionIQ section includes the following:
+OrionIQ lives inside Open 360 and Cloud SIEM. In the left navigation menu, the **OrionIQ** section holds **Chat** and the **AI Agents** menu. Links to the former standalone OrionIQ app (`/orioniq/...`) open the matching page there.
+
+OrionIQ includes the following:
 
 **[Create New Agent](/docs/user-guide/orioniq/create-agent/)**: Build a new AI agent using natural language. Describe what you want the agent to investigate, monitor, or automate, and OrionIQ generates the agent definition for you.
 

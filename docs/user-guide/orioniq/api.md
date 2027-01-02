@@ -12,7 +12,7 @@ To get an agent's ID and a ready-to-copy request for each endpoint, open the age
 
 ## Authentication
 
-All requests must include the `x-api-token` header.
+Authenticate each request with an API token in the `x-api-token` header.
 
 In the code blocks below:
 
@@ -22,12 +22,14 @@ In the code blocks below:
 
 A request with a missing or invalid token returns `401`.
 
+The endpoints also accept a signed-in Logz.io user's session instead of an API token. A run or follow-up started with a session is recorded under that user. A read-only user's session can list agents and read results, feedback, and lessons, but gets `403` on everything that changes something: running an agent, sending a follow-up, enabling or disabling an agent, sending feedback, and setting a lesson's status. If the user's role can't be checked, those requests return `503`; try again later. API tokens are not affected. Poll a run with the same credential that started it, or it's reported as `canceled`.
+
 :::note
-Requests may receive a `307 Temporary Redirect` to an equivalent path, as part of an ongoing backend migration. The redirect preserves the request method and body, so make sure your HTTP client follows redirects — `curl` needs `-L`; most other HTTP clients and libraries follow by default.
+Requests may receive a `307 Temporary Redirect` to an equivalent path, as part of an ongoing backend migration. The redirect preserves the request method and body, so make sure your HTTP client follows redirects. `curl` needs `-L`; most other HTTP clients and libraries follow by default.
 :::
 
 :::note
-If AI features are disabled for the account, [Run an agent](#run-an-agent) and [Send a follow-up](#send-a-follow-up) return `403`. Polling for a result, enabling or disabling an agent, and feedback stay available either way, so you can still retrieve a run you already started and turn an agent off. See [AI Settings](/docs/open360/settings/ai-settings/) for enabling AI on an account.
+If AI features are disabled for the account, [Run an agent](#run-an-agent) and [Send a follow-up](#send-a-follow-up) return `403`. A blocked (inactive) account, such as one whose trial expired or whose main account is blocked, gets the same `403` with `errorCode: "ACCOUNT_INACTIVE"`, even if AI is turned on for it. Polling for a result, enabling or disabling an agent, and feedback stay available either way, so you can still retrieve a run you already started and turn an agent off. See [AI Settings](/docs/open360/settings/ai-settings/) for enabling AI on an account.
 :::
 
 :::note
@@ -40,7 +42,7 @@ If the account has reached its configured AI usage cap, [Run an agent](#run-an-a
 POST /v1/orioniq-be/agents/search
 ```
 
-Returns the agents in the token's account, so you can find an agent ID without opening the Agents Hub. Sub-account agents are not included. Listing starts no AI work, so it also works when AI features are disabled.
+Returns the agents in your account, so you can find an agent ID without opening the Agents Hub. Sub-account agents are not included. Listing starts no AI work, so it also works when AI features are disabled.
 
 ### Sample request
 
@@ -112,7 +114,7 @@ Results are ordered by creation time, newest first, unless you set `sort`. An un
 
 `total` is the number of matching agents across all pages. A page past the end returns an empty `results` list. Use `displayName` as the agent's title. Each `id` works as `<<AGENT-ID>>` in the other endpoints.
 
-A request authenticated with a session or share token instead of an API token returns `401`.
+A request authenticated with a share token returns `401`.
 
 ## Run an agent
 
@@ -120,7 +122,7 @@ A request authenticated with a session or share token instead of an API token re
 POST /v2/ai-agent/<<AGENT-ID>>
 ```
 
-Starts a new run and returns immediately with a session ID. The run itself is asynchronous — poll for the result with [Get run status](#get-run-status).
+Starts a new run and returns immediately with a session ID. The run itself is asynchronous, so poll for the result with [Get run status](#get-run-status).
 
 ### Sample request
 
@@ -146,7 +148,7 @@ curl -X POST -L \
 | `context.message` | The prompt for this run. |
 | `context.additionalContext` | Optional free-text context to pass to the agent. |
 | `context.timerange` | Optional `startTime` and `endTime` bounding the data the agent analyzes. |
-| `context.security` | The accounts the run reads. Each entry takes a `requestedAccountId`, a `type` of `log` or `metric`, and an optional `filter` of `field` and `value`. Always send at least one entry. Without it, the run falls back to the accounts saved on the agent, and a Scheduled agent, or one with none saved, fails with `422`. An account the API token can't read is dropped, and a run with none left is rejected with `403`. |
+| `context.security` | The accounts the run reads. Each entry takes a `requestedAccountId`, a `type` of `log` or `metric`, and an optional `filter` of `field` and `value`. Always send at least one entry. Without it, the run falls back to the accounts saved on the agent, and a Scheduled agent, or one with none saved, fails with `422`. If any entry names a Logz.io account you can't access, the request returns `403` and no run starts. |
 | `integrations` | Optional list of integration connections the run may use. |
 
 Fields you send override the matching fields in the agent's saved **Payload (JSON)**.
@@ -159,6 +161,8 @@ Fields you send override the matching fields in the agent's saved **Payload (JSO
   "sessionId": "<session-id>"
 }
 ```
+
+If `context.security` names Logz.io accounts you can't access, the `403` response lists all of them in `parameters.unauthorizedAccountIds`. Remove them and send the request again. This check covers only the accounts in your request, not the ones saved on the agent.
 
 An agent that doesn't exist, or that your account can't access, returns `404`. A disabled agent also returns `404`, unless its trigger type is Alert. When OrionIQ is temporarily shut down for maintenance, the endpoint returns `503`.
 
@@ -199,13 +203,15 @@ curl -X GET -L \
 
 `totalSteps` reports how many steps the agent has produced so far.
 
+A run, or a follow-up turn, can take up to 60 minutes. OrionIQ ends a longer one early: its status is `done`, `message` holds the last output the agent produced, and the [Agents Hub](/docs/user-guide/orioniq/agents-hub/) shows it as **Incomplete**.
+
 ## Send a follow-up
 
 ```
 POST /v2/ai-agent/<<AGENT-ID>>/<session-id>
 ```
 
-Continues the same conversation. Allowed only after the previous turn reached a terminal status. The request body takes the same `context` object as [Run an agent](#run-an-agent), and the response returns the same session ID, which you poll with [Get run status](#get-run-status).
+Continues the same conversation. Allowed only after the previous turn reached a terminal status. The request body takes the same `context` object as [Run an agent](#run-an-agent), with the same `403` for accounts you can't access, and the response returns the same session ID, which you poll with [Get run status](#get-run-status).
 
 ```json
 {
@@ -238,7 +244,7 @@ A disabled agent does not start new runs, whatever its trigger configuration.
 POST /v2/ai-agent/<<AGENT-ID>>/feedback
 ```
 
-Rates one or more runs. Feedback appears in the [Usage & Performance Dashboard](/docs/user-guide/orioniq/usage-performance/).
+Rates one or more runs. Send one feedback object or an array of up to 100. A larger array returns `400`, and nothing is saved. Feedback appears in the [Usage & Performance Dashboard](/docs/user-guide/orioniq/usage-performance/).
 
 ### Sample request
 
@@ -264,7 +270,7 @@ curl -X POST -L \
 | `score` | A number, or a boolean that is converted to `100` for `true` and `0` for `false`. |
 | `comment` | Optional free-text note. Omitting it leaves an existing comment unchanged. |
 
-A run holds one feedback record, so submitting again for the same session updates it.
+A run holds one feedback record, so submitting again for the same session updates it. If one array rates the same session more than once, the later values win.
 
 ### Response
 
@@ -281,6 +287,16 @@ A run holds one feedback record, so submitting again for the same session update
     "comment": "Correctly identified the failing dependency."
   }
 ]
+```
+
+The response has one entry per item you sent, in the same order. An item that can't be saved gets an error entry in its place, and the other items are still saved:
+
+```json
+{
+  "error": "Conversation not found",
+  "sessionId": "<session-id>",
+  "agentId": "<agent-id>"
+}
 ```
 
 ## Get feedback

@@ -8,7 +8,7 @@ keywords: [OrionIQ, usage, performance, dashboard, invocations, feedback, cost, 
 
 The Usage & Performance Dashboard gives you a high-level view of how your OrionIQ agents are performing. Use it to track invocation volume, monitor costs, and evaluate agent reliability over time.
 
-To access the dashboard, navigate to **OrionIQ > Usage & Performance Report** in the left navigation menu.
+To access the dashboard, open **AI Agents > Usage** under **OrionIQ** in the left navigation menu of Open 360 or Cloud SIEM.
 
 ![Usage & Performance Dashboard](https://dytvr9ot2sszz.cloudfront.net/logz-docs/orioniq/orioniq-usage-performance.png)
 
